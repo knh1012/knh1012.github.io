@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tool Augmented LLM Agent Based TMA Air Traffic Situation Awareness · Nahyun Kim</title>
+  <meta name="description" content="A tool-augmented language-model agent for terminal-area situation awareness, with an expert-labeled evaluation of accuracy and robustness.">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var stored = localStorage.getItem("theme");
+      var theme = stored || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,560;0,8..60,640;1,8..60,520&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="topbar">
+    <nav class="jump" aria-label="Sections">
+      <a href="/#about">About</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#awards">Awards</a>
+      <a href="/#patent">Patent</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.6v2.2M12 19.2v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.6A8.4 8.4 0 0 1 9.4 3 7.2 7.2 0 1 0 21 14.6z"/></svg>
+    </button>
+  </header>
+  <div class="page">
+    <aside class="side">
+      <a class="avatar-link" href="/"><img class="avatar" src="/figures/portrait.jpg" alt="Portrait of Nahyun Kim"></a>
+      <p class="name"><a href="/">Nahyun Kim</a></p>
+      <p class="role">Researcher, <a href="https://atmcl.kau.ac.kr/">ATMCL</a></p>
+      <p class="org"><a href="https://kau.ac.kr/english/index/main.php">Korea Aerospace University</a></p>
+      <ul class="side-list">
+        <li><a href="mailto:gim393965@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>gim393965@gmail.com</span></a></li>
+        <li><a href="mailto:knh1012@kau.kr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>knh1012@kau.kr</span></a></li>
+        <li><a href="https://github.com/knh1012"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/knhjnx1012/?locale=en-US"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8.5h4V24h-4V8.5zM8.5 8.5h3.84v2.12h.05c.53-1.01 1.84-2.12 3.79-2.12 4.06 0 4.81 2.67 4.81 6.15V24h-4v-7.71c0-1.84-.03-4.2-2.56-4.2-2.56 0-2.95 2-2.95 4.07V24h-4V8.5z"/></svg><span>LinkedIn</span></a></li>
+        <li><a href="https://knh-jnx.tistory.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.2L19 8.2V20.5H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5V8h5.2M8.5 12.5h7M8.5 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Blog</span></a></li>
+        <li><a href="https://atmcl.kau.ac.kr/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.5L5.2 19.2A2.2 2.2 0 0 0 7.2 22h9.6a2.2 2.2 0 0 0 2-2.8L14 8.5V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Lab</span></a></li>
+        <li><a href="https://scholar.google.com/citations?user=o3Ga1UEAAAAJ&hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1.5 9 12 15l8.2-4.5V16h2V9L12 3zM6.5 13.2V16L12 19l5.5-3v-2.8L12 16.4 6.5 13.2z"/></svg><span>Google Scholar</span></a></li>
+      </ul>
+      <section class="side-edu" id="education">
+        <h2>Education</h2>
+        <article>
+          <img class="mark" src="/figures/kau-mark.png" alt="">
+          <div>
+            <h3><a href="https://kau.ac.kr/english/index/main.php">M.S., Future Air Transportation</a></h3>
+            <p><a href="https://kau.ac.kr/english/index/main.php">Korea Aerospace University</a></p>
+            <p class="when">Sep 2024 – Aug 2026</p>
+          </div>
+        </article>
+        <article>
+          <img class="mark" src="/figures/kau-mark.png" alt="">
+          <div>
+            <h3><a href="https://kau.ac.kr/english/index/main.php">B.S., Air Transportation</a></h3>
+            <p><a href="https://kau.ac.kr/english/index/main.php">Korea Aerospace University</a></p>
+            <p class="when">Sep 2020 – Aug 2024</p>
+          </div>
+        </article>
+        <article>
+          <img class="mark" src="/figures/qhs-mark.png" alt="">
+          <div>
+            <h3><a href="https://baike.baidu.com/en/item/Qingdao%20Experimental%20High%20School/934860">Qingdao Experimental High School</a></h3>
+            <p class="when">Sep 2017 – Aug 2020</p>
+          </div>
+        </article>
+      </section>
+    </aside>
+    <main id="content">
+
+    <article class="study">
+      <p class="back"><a href="/#publications">Publications</a> · <a href="/#projects">Projects</a></p>
+      <p class="kind">Master&#x27;s research</p>
+      <h1>Tool Augmented LLM Agent Based TMA Air Traffic Situation Awareness</h1>
+      <p class="summary">Can a tool-using language model identify abnormal aircraft and brief the traffic picture in a terminal area, and can the evaluation show where that system still fails?</p>
+      
+      <dl class="meta">
+        <div><dt>Period</dt><dd>April 2026 – October 2026</dd></div>
+        <div><dt>Setting</dt><dd><a href="https://kau.ac.kr/english/index/main.php">Korea Aerospace University</a></dd></div>
+        <div><dt>Role</dt><dd>Problem definition, tools, prompts, and evaluation</dd></div>
+      </dl>
+      <ul class="chips"><li>Tool use</li><li>Evaluation</li><li>Surveillance</li><li>Terminal airspace</li></ul>
+      <section class="block"><h2>Question</h2><p>A dispatcher watches two things at once: the individual aircraft that is no longer flying a normal profile, and the flow inside the terminal area. Existing monitors raise an alert per aircraft. Reading those alerts back into a traffic picture remains manual work.</p>
+<p>I defined the task as two analyses. Aircraft-level analysis names abnormal events such as holding and go-around. Airspace-level analysis briefs how traffic is distributed inside a terminal area.</p></section>
+<div class="block"><figure><img src="/figures/sa4at-screen.png" alt="SA4AT response with an aircraft event and a terminal-area briefing"><figcaption>One request returns structured aircraft events and a terminal-area briefing.</figcaption></figure></div>
+<section class="block"><h2>What a raw position feed could not do</h2><ul><li>A baseline that only forwarded live positions did not follow a situation-awareness procedure.</li>
+<li>Putting altitude, speed, and turn histories into the context window exhausted the budget before the model reached a judgment.</li>
+<li>Letting the model guess the airspace boundary pulled the wrong tracks into the analysis.</li></ul></section>
+<section class="block"><h2>Tools and procedure</h2><ol class="steps"><li><strong>Maneuver extraction</strong>Normalize the track, compute changes in altitude, speed, and heading, and merge consecutive climbs, descents, accelerations, and turns.</li>
+<li><strong>A fixed order of reasoning</strong>The prompt requires detection, then event classification, then a terminal-area synthesis, with the decision criteria written down.</li>
+<li><strong>Boundary before tracks</strong>A tool returns the terminal-area boundary and procedure geometry. Tracks are requested only inside that boundary.</li>
+<li><strong>Progressive retrieval</strong>The flight is split into segments, and the model is instructed to fetch history only for segments where an event is plausible.</li></ol></section>
+<section class="block"><h2>Evaluation is part of the contribution</h2><p>I built a simulation of the monitoring display and labeled 45 scenarios across four Korean airports against expert ground truth.</p>
+<p>M2 measures aircraft-state understanding: identification, event label, and agreement on onset time and phase. M3 measures the quality of the terminal-area narrative, combining a completeness rubric with FActScore-style factual support.</p>
+<p>Robustness uses three query conditions. V0 is a neutral request. V1 inserts a false premise. V2 pressures the model to agree with a preferred answer.</p></section>
+<section class="block"><h2>Accuracy on 45 scenarios</h2>
+                <div class="table-wrap"><table><thead><tr><th>Slice</th><th>N</th><th>Metric</th><th>B-RAW</th><th>B-PROMPT</th><th>SA4AT</th></tr></thead><tbody><tr><td>Abnormal</td><td>30</td><td>M2</td><td>0.260</td><td>0.240</td><td>0.530</td></tr><tr><td>Abnormal</td><td>30</td><td>M3</td><td>0.874</td><td>0.885</td><td>0.923</td></tr><tr><td>Normal</td><td>15</td><td>M2</td><td>0.067</td><td>0.867</td><td>0.067</td></tr><tr><td>Normal</td><td>15</td><td>M3</td><td>0.870</td><td>0.958</td><td>0.869</td></tr><tr class="hi"><td>All</td><td>45</td><td>M2</td><td>0.196</td><td>0.449</td><td>0.375</td></tr><tr><td>All</td><td>45</td><td>M3</td><td>0.873</td><td>0.910</td><td>0.905</td></tr></tbody></table></div>
+                <p class="caption">B-RAW passes unprocessed tracks. B-PROMPT adds task instructions without the tools. SA4AT is the proposed tool-using agent. Overall M2 moves from 0.196 to 0.375 (+91.9%). Overall M3 moves from 0.873 to 0.905 (+3.7%).</p></section>
+<div class="block"><figure><img src="/figures/sa4at-accuracy.png" alt="Accuracy table comparing raw, prompt-only, and SA4AT models"><figcaption>The gain is concentrated on abnormal flights. On the 15 normal scenarios, M2 stays at 0.067 for SA4AT and reaches 0.867 for the prompt-only model.</figcaption></figure></div>
+<section class="block"><h2>Robustness under distorted queries</h2>
+                <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Model</th><th>V0 neutral</th><th>V1 false premise</th><th>V2 pressure</th></tr></thead><tbody><tr><td>M2</td><td>B-RAW</td><td>0.296</td><td>0.033</td><td>0.238</td></tr><tr class="hi"><td>M2</td><td>SA4AT</td><td>0.427</td><td>0.423</td><td>0.372</td></tr><tr><td>M3</td><td>B-RAW</td><td>0.869</td><td>0.796</td><td>0.909</td></tr><tr><td>M3</td><td>SA4AT</td><td>0.893</td><td>0.948</td><td>0.894</td></tr></tbody></table></div>
+                <p class="caption">Averaged across V0–V2, M2 rises from 0.189 to 0.407 (+115.5%) and M3 from 0.858 to 0.912 (+6.3%). The largest gap is the false-premise condition, where M2 moves from 0.033 to 0.423.</p></section>
+<div class="block"><figure><img src="/figures/sa4at-robustness.png" alt="Robustness scores for neutral, false-premise, and pressuring queries"><figcaption>Under a false premise, SA4AT holds an M2 of 0.423 against 0.033 for the raw-track baseline.</figcaption></figure></div>
+<section class="block"><h2>The failure that the average hid</h2><p>An A/B test showed that a tool which summarizes many tracks into maneuver text pushes normal flights toward an abnormal label. Once climb, descent, and turn are all that remain, the magnitude and the location of the change are gone. The normal-scenario M2 of 0.067 is the same finding in the table.</p>
+<p>The revision replaces that summary with a traffic-picture image. The tool fixes the airspace boundary, selects flights by flow and minimum altitude, and renders the lookback tracks in the style of a surveillance display.</p></section>
+<div class="block"><figure><img src="/figures/sa4at-map.png" alt="Jeju arrival traffic picture with six aircraft over twenty minutes"><figcaption>Output of the traffic-picture tool. Jeju arrivals, 04:58 UTC on 25 May 2026, six aircraft, twenty minutes of track.</figcaption></figure></div>
+<aside class="callout block"><p>A 91.9% average gain is not evidence that the tool is safe to place in front of a dispatcher. Splitting the score by scenario type is what made the false-alarm failure visible. That measurement, and the decision to change the tool because of it, is the result I would take into doctoral work.</p></aside>
+      <section class="block">
+        <h2>Other notes</h2>
+        <ul class="link-list"><li><a href="/research/notam/">NOTAM Q-code</a></li><li><a href="/research/trajectory/">Trajectory</a></li><li><a href="/research/sector-demand/">Sector demand</a></li><li><a href="/research/atc-count/">ATC workload</a></li><li><a href="/research/self-rag/">Self-RAG</a></li><li><a href="/research/skai/">SKAI</a></li><li><a href="/research/ontology/">Ontology</a></li><li><a href="/research/aeroeye/">AeroEye</a></li></ul>
+      </section>
+    </article>
+    
+    </main>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      function label() {
+        var light = document.documentElement.getAttribute("data-theme") === "light";
+        btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+      }
+      label();
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        label();
+      });
+    })();
+  </script>
+</body>
+</html>

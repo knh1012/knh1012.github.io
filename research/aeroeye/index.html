@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AeroEye: delay evidence and insurance clauses · Nahyun Kim</title>
+  <meta name="description" content="An agent that ties flight-delay evidence to insurance clauses, awarded the grand prize at a national transport AI challenge.">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var stored = localStorage.getItem("theme");
+      var theme = stored || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,560;0,8..60,640;1,8..60,520&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="topbar">
+    <nav class="jump" aria-label="Sections">
+      <a href="/#about">About</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#awards">Awards</a>
+      <a href="/#patent">Patent</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.6v2.2M12 19.2v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.6A8.4 8.4 0 0 1 9.4 3 7.2 7.2 0 1 0 21 14.6z"/></svg>
+    </button>
+  </header>
+  <div class="page">
+    <aside class="side">
+      <a class="avatar-link" href="/"><img class="avatar" src="/figures/portrait.jpg" alt="Portrait of Nahyun Kim"></a>
+      <p class="name"><a href="/">Nahyun Kim</a></p>
+      <p class="role">Researcher, <a href="https://atmcl.kau.ac.kr/">ATMCL</a></p>
+      <p class="org"><a href="https://kau.ac.kr/english/index/main.php">Korea Aerospace University</a></p>
+      <ul class="side-list">
+        <li><a href="mailto:gim393965@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>gim393965@gmail.com</span></a></li>
+        <li><a href="mailto:knh1012@kau.kr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>knh1012@kau.kr</span></a></li>
+        <li><a href="https://github.com/knh1012"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/knhjnx1012/?locale=en-US"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8.5h4V24h-4V8.5zM8.5 8.5h3.84v2.12h.05c.53-1.01 1.84-2.12 3.79-2.12 4.06 0 4.81 2.67 4.81 6.15V24h-4v-7.71c0-1.84-.03-4.2-2.56-4.2-2.56 0-2.95 2-2.95 4.07V24h-4V8.5z"/></svg><span>LinkedIn</span></a></li>
+        <li><a href="https://knh-jnx.tistory.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.2L19 8.2V20.5H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5V8h5.2M8.5 12.5h7M8.5 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Blog</span></a></li>
+        <li><a href="https://atmcl.kau.ac.kr/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.5L5.2 19.2A2.2 2.2 0 0 0 7.2 22h9.6a2.2 2.2 0 0 0 2-2.8L14 8.5V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Lab</span></a></li>
+        <li><a href="https://scholar.google.com/citations?user=o3Ga1UEAAAAJ&hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1.5 9 12 15l8.2-4.5V16h2V9L12 3zM6.5 13.2V16L12 19l5.5-3v-2.8L12 16.4 6.5 13.2z"/></svg><span>Google Scholar</span></a></li>
+      </ul>
+      <section class="side-edu" id="education">
+        <h2>Education</h2>
+        <article>
+          <img class="mark" src="/figures/kau-mark.png" alt="">
+          <div>
+            <h3><a href="https://kau.ac.kr/english/index/main.php">M.S., Future Air Transportation</a></h3>
+            <p><a href="https://kau.ac.kr/english/index/main.php">Korea Aerospace University</a></p>
+            <p class="when">Sep 2024 – Aug 2026</p>
+          </div>
+        </article>
+        <article>
+          <img class="mark" src="/figures/kau-mark.png" alt="">
+          <div>
+            <h3><a href="https://kau.ac.kr/english/index/main.php">B.S., Air Transportation</a></h3>
+            <p><a href="https://kau.ac.kr/english/index/main.php">Korea Aerospace University</a></p>
+            <p class="when">Sep 2020 – Aug 2024</p>
+          </div>
+        </article>
+        <article>
+          <img class="mark" src="/figures/qhs-mark.png" alt="">
+          <div>
+            <h3><a href="https://baike.baidu.com/en/item/Qingdao%20Experimental%20High%20School/934860">Qingdao Experimental High School</a></h3>
+            <p class="when">Sep 2017 – Aug 2020</p>
+          </div>
+        </article>
+      </section>
+    </aside>
+    <main id="content">
+
+    <article class="study">
+      <p class="back"><a href="/#publications">Publications</a> · <a href="/#projects">Projects</a></p>
+      <p class="kind">Applied project · grand prize</p>
+      <h1>AeroEye: delay evidence and insurance clauses</h1>
+      <p class="summary">A coverage decision has to cite a clause and a measurement. The model is not allowed to invent either.</p>
+      
+      <dl class="meta">
+        <div><dt>Period</dt><dd>June 2026</dd></div>
+        <div><dt>Setting</dt><dd>Land Transport AI Solution Challenge</dd></div>
+        <div><dt>Role</dt><dd>Team lead and agent design</dd></div>
+      </dl>
+      <ul class="chips"><li>Retrieval</li><li>Decision rules</li><li>Transport</li></ul>
+      <section class="block"><h2>Task</h2><p>Delay and cancellation coverage depends on duration and cause. Travelers rarely compare that clause with the route they actually fly, and after a delay they rarely have the weather, NOTAM, and operational record in one place.</p>
+<p>AeroEye handles two moments in one dialogue: which product fits a route before departure, and whether a completed disruption is plausibly claimable.</p></section>
+<div class="block"><figure><img src="/figures/aeroeye-architecture.png" alt="Weather, delay statistics, and NOTAMs joined with insurance clauses"><figcaption>METAR/TAF, delay statistics, and NOTAMs are aligned with a clause database. Outputs are risk, a recommendation, a clause summary, claim plausibility, and the required documents.</figcaption></figure><figure><img src="/figures/aeroeye-screen.png" alt="Side-by-side recommendation and claim guidance"><figcaption>The same interface carries a pre-trip recommendation and a post-delay claim reading.</figcaption></figure></div>
+<section class="block"><h2>Decision procedure</h2><ul><li>Policy PDFs are chunked and searched. The model may quote and compress a retrieved clause. It may not state a clause that was not retrieved.</li>
+<li>Weather, NOTAM, and operational records are turned into tags in the vocabulary of the policy.</li>
+<li>A rule matches those tags to coverage and writes down the clause and the data source.</li>
+<li>The team received the grand prize on 24 June 2026. I led the team and designed the analysis.</li>
+<li>Rare compound causes still fall through the tag set, and a tag intersection is not an insurer&#x27;s internal review. A labeled set of past claims is the missing evaluation.</li></ul></section>
+      <section class="block">
+        <h2>Other notes</h2>
+        <ul class="link-list"><li><a href="/research/sa4at/">SA4AT</a></li><li><a href="/research/notam/">NOTAM Q-code</a></li><li><a href="/research/trajectory/">Trajectory</a></li><li><a href="/research/sector-demand/">Sector demand</a></li><li><a href="/research/atc-count/">ATC workload</a></li><li><a href="/research/self-rag/">Self-RAG</a></li><li><a href="/research/skai/">SKAI</a></li><li><a href="/research/ontology/">Ontology</a></li></ul>
+      </section>
+    </article>
+    
+    </main>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      function label() {
+        var light = document.documentElement.getAttribute("data-theme") === "light";
+        btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+      }
+      label();
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        label();
+      });
+    })();
+  </script>
+</body>
+</html>
