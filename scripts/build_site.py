@@ -72,7 +72,7 @@ def layout(title: str, description: str, body: str, *, home: bool = False) -> st
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="{FONT}" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=14">
+  <link rel="stylesheet" href="/assets/styles.css?v=15">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -87,8 +87,10 @@ def layout(title: str, description: str, body: str, *, home: bool = False) -> st
       <a href="/cv/Nahyun_Kim_CV.pdf">CV</a>
     </nav>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
-      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.6v2.2M12 19.2v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.6A8.4 8.4 0 0 1 9.4 3 7.2 7.2 0 1 0 21 14.6z"/></svg>
+      <span class="theme-toggle-icons" aria-hidden="true">
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M4.05 4.05l1.4 1.4M18.55 18.55l1.4 1.4M2.5 12h2M19.5 12h2M4.05 19.95l1.4-1.4M18.55 5.45l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M20.2 14.1A7.8 7.8 0 0 1 9.9 3.8 6.7 6.7 0 1 0 20.2 14.1z"/></svg>
+      </span>
     </button>
   </header>
   <div class="page">
