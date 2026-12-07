@@ -84,6 +84,7 @@ def layout(title: str, description: str, body: str, *, home: bool = False) -> st
       <a href="/#projects">Projects</a>
       <a href="/#awards">Awards</a>
       <a href="/#patent">Patent</a>
+      <a href="/cv/Nahyun_Kim_CV.pdf">CV</a>
     </nav>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
       <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.6v2.2M12 19.2v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
