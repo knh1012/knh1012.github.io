@@ -1473,16 +1473,16 @@ def home() -> str:
     body = f"""
     <section class="section" id="about">
       <h2>About</h2>
-      <p>I'm a research assistant in the <a href="{LAB}">Air Transportation Modeling and Control Laboratory</a> at <a href="{KAU}">Korea Aerospace University</a>, working with Prof. Keumjin Lee. I'm also an AI engineer and co-founder at Aeronity. My research interests include air traffic management, tool-augmented language-model agents, multi-agent systems for flight operations, and retrieval over aviation documents.</p>
+      <p>I'm a research assistant in the <a href="{LAB}">Air Transportation Modeling and Control Laboratory</a> at <a href="{KAU}">Korea Aerospace University</a>, working with Prof. Keumjin Lee. I'm also an AI engineer and co-founder at Aeronity. My research interests include air traffic management, terminal area operations, aircraft trajectory prediction, advanced air mobility, aeronautical information management, and operational decision support.</p>
       <p>Air traffic decisions depend on evidence that lives in different places: tracks, controller–pilot exchanges, schedules, and procedure manuals. Much of my work is about connecting those sources so an operational question can be answered with the evidence that belongs to the flight, instead of a generic reply.</p>
-      <p>My research goal is to start from what practitioners need on the floor: the right evidence for the flight in front of them, early warning as conditions change, and alternatives they can compare without leaving the traffic picture. I aim to keep the operational display and the written record in one place, account for uncertainty, and evaluate methods against accuracy and the cases where support still fails—so the work stays useful for the people who monitor and manage air transportation.</p>
+      <p>My research goal is to develop integrated methods that connect forecasting and operational evidence with decision-making in air traffic management. I aim to understand how aircraft trajectories, air-traffic communications, and aeronautical information jointly shape operational awareness, and to evaluate strategies that improve monitoring and decisions as conditions change. I am also interested in extending these methods to advanced air mobility, where aircraft and vertiport operations must be coordinated across a network. By accounting for uncertainty and considering both safety and efficiency, I hope to help operators anticipate problems, evaluate alternatives, and improve the experience of the people who operate and use air transportation systems.</p>
       <p class="interest-label"><strong>Research interests</strong></p>
       <ul class="chips interests">
         <li>Air Traffic Management</li>
-        <li>Tool-Augmented LLM Agents</li>
-        <li>Multi-Agent Systems</li>
-        <li>Aviation Document Retrieval</li>
-        <li>Trajectory and Traffic Forecasting</li>
+        <li>Terminal Area Operations</li>
+        <li>Aircraft Trajectory Prediction</li>
+        <li>Advanced Air Mobility</li>
+        <li>Aeronautical Information Management</li>
         <li>Operational Decision Support</li>
       </ul>
     </section>
