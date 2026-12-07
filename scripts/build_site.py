@@ -72,7 +72,7 @@ def layout(title: str, description: str, body: str, *, home: bool = False) -> st
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="{FONT}" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=15">
+  <link rel="stylesheet" href="/assets/styles.css?v=16">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
