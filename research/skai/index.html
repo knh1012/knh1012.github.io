@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SKAI: a multi-agent monitor for flight operations · Nahyun Kim</title>
-  <meta name="description" content="A hierarchical multi-agent system for dispatcher monitoring, and the finding that a domain ontology did not by itself fix orchestration.">
+  <meta name="description" content="An orchestrated multi-agent monitor for airline dispatchers. Specialist agents fetch track, voice, and procedure evidence, and the frontend shows the answer beside the flight.">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <script>
     try {
@@ -15,12 +15,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,560;0,8..60,640;1,8..60,520&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=14">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="topbar">
+    <a class="brand" href="/">Nahyun Kim</a>
     <nav class="jump" aria-label="Sections">
       <a href="/#about">About</a>
       <a href="/#publications">Publications</a>
@@ -35,80 +36,59 @@
   </header>
   <div class="page">
     <aside class="side">
-      <a class="avatar-link" href="/"><img class="avatar" src="/figures/portrait.jpg" alt="Portrait of Nahyun Kim"></a>
+      <a class="avatar-link" href="/"><img class="avatar" src="/figures/portrait-avatar.jpg" width="158" height="158" alt="Portrait of Nahyun Kim" decoding="async"></a>
       <p class="name"><a href="/">Nahyun Kim</a></p>
-      <p class="role">Researcher, <a href="https://atmcl.kau.ac.kr/">ATMCL</a></p>
-      <p class="org"><a href="https://kau.ac.kr/english/index/main.php">Korea Aerospace University</a></p>
+      <p class="role">
+        <a class="role-mark kau-logo" href="https://kau.ac.kr/english/index/main.php" aria-label="Korea Aerospace University">
+          <img class="for-light" src="/figures/kau-wordmark-light.png" width="45" height="21" alt="">
+          <img class="for-dark" src="/figures/kau-wordmark-dark.png" width="45" height="21" alt="">
+        </a>
+        <span class="role-text">Research Assistant, <a href="https://atmcl.kau.ac.kr/">ATMCL</a></span>
+      </p>
+      <p class="role">
+        <span class="role-mark brand-logo">
+          <img class="for-light" src="/figures/aeronity-light.png" width="72" height="23" alt="Aeronity">
+          <img class="for-dark" src="/figures/aeronity-dark.png" width="72" height="23" alt="Aeronity">
+        </span>
+        <span class="role-text">AI Engineer, Co-founder</span>
+      </p>
       <ul class="side-list">
         <li><a href="mailto:gim393965@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>gim393965@gmail.com</span></a></li>
         <li><a href="mailto:knh1012@kau.kr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>knh1012@kau.kr</span></a></li>
         <li><a href="https://github.com/knh1012"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li>
-        <li><a href="https://www.linkedin.com/in/knhjnx1012/?locale=en-US"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8.5h4V24h-4V8.5zM8.5 8.5h3.84v2.12h.05c.53-1.01 1.84-2.12 3.79-2.12 4.06 0 4.81 2.67 4.81 6.15V24h-4v-7.71c0-1.84-.03-4.2-2.56-4.2-2.56 0-2.95 2-2.95 4.07V24h-4V8.5z"/></svg><span>LinkedIn</span></a></li>
-        <li><a href="https://knh-jnx.tistory.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.2L19 8.2V20.5H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5V8h5.2M8.5 12.5h7M8.5 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Blog</span></a></li>
-        <li><a href="https://atmcl.kau.ac.kr/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.5L5.2 19.2A2.2 2.2 0 0 0 7.2 22h9.6a2.2 2.2 0 0 0 2-2.8L14 8.5V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Lab</span></a></li>
+        <li><a href="https://www.linkedin.com/in/knhjnx1012/?locale=en-US"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.75 3H4.25A1.25 1.25 0 0 0 3 4.25v15.5A1.25 1.25 0 0 0 4.25 21h15.5A1.25 1.25 0 0 0 21 19.75V4.25A1.25 1.25 0 0 0 19.75 3zM8.34 18.34H5.67V9.75h2.67zm-1.34-9.7a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1zm11.33 9.7h-2.67v-4.46c0-1.25-.45-2.1-1.57-2.1-.86 0-1.37.58-1.59 1.14-.08.2-.1.48-.1.76v4.66H9.73s.04-7.56 0-8.34h2.67v1.18c.35-.55 1-1.33 2.42-1.33 1.77 0 3.1 1.16 3.1 3.64z"/></svg><span>LinkedIn</span></a></li>
         <li><a href="https://scholar.google.com/citations?user=o3Ga1UEAAAAJ&hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1.5 9 12 15l8.2-4.5V16h2V9L12 3zM6.5 13.2V16L12 19l5.5-3v-2.8L12 16.4 6.5 13.2z"/></svg><span>Google Scholar</span></a></li>
+        <li><a href="https://knh-jnx.tistory.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.2L19 8.2V20.5H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5V8h5.2M8.5 12.5h7M8.5 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Blog</span></a></li>
       </ul>
-      <section class="side-edu" id="education">
-        <h2>Education</h2>
-        <article>
-          <img class="mark" src="/figures/kau-mark.png" alt="">
-          <div>
-            <h3><a href="https://kau.ac.kr/english/index/main.php">M.S., Future Air Transportation</a></h3>
-            <p><a href="https://kau.ac.kr/english/index/main.php">Korea Aerospace University</a></p>
-            <p class="when">Sep 2024 – Aug 2026</p>
-          </div>
-        </article>
-        <article>
-          <img class="mark" src="/figures/kau-mark.png" alt="">
-          <div>
-            <h3><a href="https://kau.ac.kr/english/index/main.php">B.S., Air Transportation</a></h3>
-            <p><a href="https://kau.ac.kr/english/index/main.php">Korea Aerospace University</a></p>
-            <p class="when">Sep 2020 – Aug 2024</p>
-          </div>
-        </article>
-        <article>
-          <img class="mark" src="/figures/qhs-mark.png" alt="">
-          <div>
-            <h3><a href="https://baike.baidu.com/en/item/Qingdao%20Experimental%20High%20School/934860">Qingdao Experimental High School</a></h3>
-            <p class="when">Sep 2017 – Aug 2020</p>
-          </div>
-        </article>
-      </section>
     </aside>
     <main id="content">
 
     <article class="study">
-      <p class="back"><a href="/#publications">Publications</a> · <a href="/#projects">Projects</a></p>
-      <p class="kind">Applied research system</p>
+      <button class="back-btn" type="button" aria-label="Back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <script>
+        (function () {
+          var btn = document.querySelector(".back-btn");
+          if (!btn) return;
+          btn.addEventListener("click", function () {
+            var same = false;
+            try {
+              same = document.referrer && new URL(document.referrer).origin === location.origin;
+            } catch (e) {}
+            if (same) history.back();
+            else location.href = "/";
+          });
+        })();
+      </script>
       <h1>SKAI: a multi-agent monitor for flight operations</h1>
-      <p class="summary">A dispatcher question refers to a flight, a radio exchange, and a procedure at the same time. The system has to decide which evidence to fetch.</p>
       
-      <dl class="meta">
-        <div><dt>Period</dt><dd>December 2025 – April 2026</dd></div>
-        <div><dt>Setting</dt><dd>Aeronity</dd></div>
-        <div><dt>Role</dt><dd>Requirements, orchestration, interface, and deployment</dd></div>
-      </dl>
-      <ul class="chips"><li>Multi-agent</li><li>Ontology</li><li>Operations</li></ul>
-      <section class="block"><h2>The decision the system supports</h2><p>Dispatch monitoring runs continuously. Position, air-traffic communication, and operating rules live in different systems. SKAI is an attempt to make one question pull the relevant evidence and keep the flight on the screen.</p>
-<p>I specified the task with dispatchers, implemented the agent graph and the interface, and deployed a prototype that was demonstrated in public.</p></section>
-<div class="block"><figure><img src="/figures/skai-architecture.png" alt="Planning agent allocating work to flight, communication, retrieval, and optimization agents"><figcaption>A planning agent allocates subtasks. A synthesis agent writes the final answer. Ontology and dialogue history sit beside the planner.</figcaption></figure><figure><img src="/figures/skai-screen.png" alt="Map, altitude trace, and natural-language questions on one display"><figcaption>The display keeps the current and predicted position next to the question about that flight.</figcaption></figure></div>
-<section class="block"><h2>Agents</h2><ol class="steps"><li><strong>Flight data</strong>Live position and a trajectory forecast.</li>
-<li><strong>Communication</strong>A database of controller–pilot exchanges produced by speech-to-text.</li>
-<li><strong>Procedures</strong>Self-RAG over manuals and regulations, with a retry when the first context is weak.</li>
-<li><strong>Schedule repair</strong>An optimization tool for restoring a disrupted flight schedule.</li>
-<li><strong>Context</strong>A context agent keeps which flight and which situation the dialogue is about.</li></ol></section>
-<section class="block"><h2>What the ontology changed, and what it did not</h2><p>A general-purpose planner did not carry enough operational context to choose the right agent. With dispatchers, I collected abnormal-procedure knowledge that the manuals leave implicit and encoded it as an ontology, including constraints rather than only links between concepts. The planner queries that ontology with SPARQL.</p>
-<p>Routing improved only modestly. The missing structure is a situation-conditioned policy: under these conditions, call this agent, and require this evidence. A map of domain concepts does not state that policy.</p></section>
-<div class="block"><figure><img src="/figures/ontology-flow.png" alt="Entity extraction, SPARQL, and a planning agent producing a procedure"><figcaption>Example of the knowledge path: extract the flight and the situation, query the ontology, and hand the planner a procedure with preconditions.</figcaption></figure><figure><img src="/figures/skai-demo.jpg" alt="Public demonstration of the SKAI monitoring display"><figcaption>Public demonstration at the 2nd Aviation Day, 2025.</figcaption></figure></div>
-<section class="block"><h2>Record of the system</h2><ul><li>The prototype was deployed and demonstrated as SKAI: Agentic AI for Flight Monitoring.</li>
-<li>A patent application was filed on 7 October 2026 by the Korea Aerospace University Industry-Academic Cooperation Foundation. Application number 10-2026-0191749. Inventors: Nahyun Kim and Seungjin Lee.</li>
-<li>The title is a hierarchical multi-agent reasoning apparatus and method based on a large language model.</li>
-<li>The demonstrated system is bounded by its sample data and documents. Airline-specific procedures and live exceptions were outside that boundary.</li></ul></section>
-<aside class="callout block"><p>The doctoral question I take from SKAI is not how to add another agent. It is how to represent the conditions under which an agent may be called, and how to test that routing against a ground-truth set of operational questions.</p></aside>
-      <section class="block">
-        <h2>Other notes</h2>
-        <ul class="link-list"><li><a href="/research/sa4at/">SA4AT</a></li><li><a href="/research/notam/">NOTAM Q-code</a></li><li><a href="/research/trajectory/">Trajectory</a></li><li><a href="/research/sector-demand/">Sector demand</a></li><li><a href="/research/atc-count/">ATC workload</a></li><li><a href="/research/self-rag/">Self-RAG</a></li><li><a href="/research/ontology/">Ontology</a></li><li><a href="/research/aeroeye/">AeroEye</a></li></ul>
-      </section>
+      <p class="role-note">I built the frontend and the backend, wired the multi-agent orchestration for airline-dispatcher monitoring, and deployed the running service on a free Render server. The same build was demonstrated in public.</p>
+      <ul class="chips"><li>Multi-agent</li><li>Frontend</li><li>Backend</li><li>Render</li></ul>
+      <section class="block"><h2>Why</h2><div class="parts"><p>Airline dispatch monitoring runs continuously. Position, air-traffic communication, and operating rules live in different systems. A dispatcher still has to open those feeds one by one and keep the flight on the screen.</p>
+<p>SKAI is aimed at that monitoring task: one natural-language question should pull the evidence that belongs to the flight and keep the answer beside the traffic picture.</p></div></section>
+<section class="block"><h2>Method</h2><div class="parts"><figure><img src="/figures/skai-architecture.png?v=2" alt="Planning agent routing a user query to flight, communication, and document agents, then a final answer"><figcaption>Orchestration graph for airline-dispatcher monitoring. The planning agent routes the query to flight-data, ATC-communication, and document agents. Each agent uses its own database and analysis tool, and those results become the final answer.</figcaption></figure><p>I designed and implemented an orchestrated multi-agent graph for that dispatcher monitoring job. A planning agent takes the question and routes it to the specialist that holds the evidence. Each specialist reads its own database and tool, and those results become the final answer.</p><h3>Specialist agents</h3><div class="table-wrap wrap"><table><thead><tr><th>Agent</th><th>What it does</th></tr></thead><tbody><tr><td>Flight Data Analysis Agent</td><td>Analyzes aircraft data, including the schedule and ADS-B tracks, through the ADS-B database and a flight-data analysis tool.</td></tr><tr><td>ATC Communication Analysis Agent</td><td>Queries and analyzes a database built by transcribing ATC voice with speech-to-text.</td></tr><tr><td>Document Analysis Agent</td><td>Runs retrieval-augmented generation over aviation documents stored in the document database.</td></tr></tbody></table></div><p>The specialists stay separate on purpose. Flight data, transcribed ATC voice, and aviation documents each cover one kind of evidence, so a weak retrieval or a missing radio exchange does not block the rest of the reply.</p></div></section>
+<section class="block"><h2>Results</h2><div class="parts"><p>The same graph ships as a frontend and a backend: a traffic visualization for the selected flight, and a chatbot that answers against that evidence.</p><figure><img src="/figures/skai-monitor.jpg" alt="ATC instruction log beside a map with live track and trajectory prediction"><figcaption>Visualization result: voice-based ATC instructions, the live track on the map, and a predicted trajectory for the selected aircraft.</figcaption></figure><figure><img src="/figures/skai-questions.jpg" alt="Three chatbot targets: document lookup, current traffic and ATC instructions, and a ten-minute position forecast"><figcaption>Chatbot result: a fact from the aircraft documents, where the flight is now and which ATC instruction applies, and where it will be in ten minutes.</figcaption></figure><p>The stack ran on a free Render deployment and was demonstrated at the 2nd Aviation Day, 2025.</p><figure><img src="/figures/skai-demo.jpg" alt="Public demonstration of the SKAI monitoring display"><figcaption>Public demonstration at the 2nd Aviation Day, 2025.</figcaption></figure></div></section>
     </article>
     
     </main>

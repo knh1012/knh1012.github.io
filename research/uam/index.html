@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Study on Longitudinal Separation Minima for UAM (Urban Air Mobility) Using Reich CRM (Collision Risk Model) · Nahyun Kim</title>
+  <meta name="description" content="Longitudinal separation minima for urban air mobility on a Han River corridor, from the Reich collision risk model.">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var stored = localStorage.getItem("theme");
+      var theme = stored || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=14">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="/">Nahyun Kim</a>
+    <nav class="jump" aria-label="Sections">
+      <a href="/#about">About</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#awards">Awards</a>
+      <a href="/#patent">Patent</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.6v2.2M12 19.2v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.6A8.4 8.4 0 0 1 9.4 3 7.2 7.2 0 1 0 21 14.6z"/></svg>
+    </button>
+  </header>
+  <div class="page">
+    <aside class="side">
+      <a class="avatar-link" href="/"><img class="avatar" src="/figures/portrait-avatar.jpg" width="158" height="158" alt="Portrait of Nahyun Kim" decoding="async"></a>
+      <p class="name"><a href="/">Nahyun Kim</a></p>
+      <p class="role">
+        <a class="role-mark kau-logo" href="https://kau.ac.kr/english/index/main.php" aria-label="Korea Aerospace University">
+          <img class="for-light" src="/figures/kau-wordmark-light.png" width="45" height="21" alt="">
+          <img class="for-dark" src="/figures/kau-wordmark-dark.png" width="45" height="21" alt="">
+        </a>
+        <span class="role-text">Research Assistant, <a href="https://atmcl.kau.ac.kr/">ATMCL</a></span>
+      </p>
+      <p class="role">
+        <span class="role-mark brand-logo">
+          <img class="for-light" src="/figures/aeronity-light.png" width="72" height="23" alt="Aeronity">
+          <img class="for-dark" src="/figures/aeronity-dark.png" width="72" height="23" alt="Aeronity">
+        </span>
+        <span class="role-text">AI Engineer, Co-founder</span>
+      </p>
+      <ul class="side-list">
+        <li><a href="mailto:gim393965@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>gim393965@gmail.com</span></a></li>
+        <li><a href="mailto:knh1012@kau.kr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>knh1012@kau.kr</span></a></li>
+        <li><a href="https://github.com/knh1012"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/knhjnx1012/?locale=en-US"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.75 3H4.25A1.25 1.25 0 0 0 3 4.25v15.5A1.25 1.25 0 0 0 4.25 21h15.5A1.25 1.25 0 0 0 21 19.75V4.25A1.25 1.25 0 0 0 19.75 3zM8.34 18.34H5.67V9.75h2.67zm-1.34-9.7a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1zm11.33 9.7h-2.67v-4.46c0-1.25-.45-2.1-1.57-2.1-.86 0-1.37.58-1.59 1.14-.08.2-.1.48-.1.76v4.66H9.73s.04-7.56 0-8.34h2.67v1.18c.35-.55 1-1.33 2.42-1.33 1.77 0 3.1 1.16 3.1 3.64z"/></svg><span>LinkedIn</span></a></li>
+        <li><a href="https://scholar.google.com/citations?user=o3Ga1UEAAAAJ&hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1.5 9 12 15l8.2-4.5V16h2V9L12 3zM6.5 13.2V16L12 19l5.5-3v-2.8L12 16.4 6.5 13.2z"/></svg><span>Google Scholar</span></a></li>
+        <li><a href="https://knh-jnx.tistory.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.2L19 8.2V20.5H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5V8h5.2M8.5 12.5h7M8.5 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Blog</span></a></li>
+      </ul>
+    </aside>
+    <main id="content">
+
+    <article class="study">
+      <button class="back-btn" type="button" aria-label="Back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <script>
+        (function () {
+          var btn = document.querySelector(".back-btn");
+          if (!btn) return;
+          btn.addEventListener("click", function () {
+            var same = false;
+            try {
+              same = document.referrer && new URL(document.referrer).origin === location.origin;
+            } catch (e) {}
+            if (same) history.back();
+            else location.href = "/";
+          });
+        })();
+      </script>
+      <h1>A Study on Longitudinal Separation Minima for UAM (Urban Air Mobility) Using Reich CRM (Collision Risk Model)</h1>
+      
+        <p class="paper-line">Jooyoung Kim, Nahyun Kim, and Keumjin Lee. Presenting author: Jooyoung Kim.</p>
+        <p class="where"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11657988">KSAS Fall Conference, 2023, pp. 563–564</a></p>
+        
+      <p class="role-note">Jooyoung Kim led the study. I contributed as an undergraduate research assistant, and my responsibility was data preprocessing for the collision-risk calculation.</p>
+      <ul class="chips"><li>UAM</li><li>Collision risk</li><li>Separation</li></ul>
+      <section class="block"><h2>Why</h2><div class="parts"><p>Urban air mobility is being prepared for early commercial service, and safety comes before capacity. As the service grows, the corridor has to carry more flights, for longer, and faster. Separation is the traffic-management piece of that safety case.</p>
+<p>Inside a corridor the first separation is strategic: flights are spaced in the plan. If that fails, surveillance supports a tactical separation. This paper estimates the longitudinal minimum for two UAM aircraft in trail, using the Reich collision risk model.</p></div></section>
+<section class="block"><h2>Method</h2><div class="parts"><p>This is a numerical risk model, not a learned one. The measured segment is the Han River corridor from Gimpo Bridge to Yeongdong Bridge, about 30 km, flown at 100 knots. Aircraft size is taken from the Joby S4. Overlap probabilities on the lateral and vertical axes are set to 1. Relative speeds are scaled from an ICAO working paper. The initial extra buffer follows a gamma distribution, and the separation lost along the segment follows a Laplace distribution. Navigation accuracy is varied, and the minimum separation is the value that meets a target level of safety.</p>
+<p>The case reported below uses a gamma buffer with shape 2 and scale 1. Separation is in minutes. A smaller accuracy number is the tighter navigation: an accuracy of 1.0 means the flight-time error stays inside one minute with probability 95 percent.</p></div></section>
+<section class="block"><h2>Results</h2><div class="parts"><h3>Separation that meets the target, minutes</h3><div class="table-wrap"><table><thead><tr><th>Accuracy</th><th>1e-7</th><th>1e-8</th><th>1e-9</th></tr></thead><tbody><tr><td>0.1</td><td>0.370</td><td>0.447</td><td>0.523</td></tr><tr><td>0.3</td><td>1.317</td><td>1.548</td><td>1.778</td></tr><tr><td>0.5</td><td>2.347</td><td>2.731</td><td>3.115</td></tr><tr><td>0.7</td><td>3.416</td><td>3.954</td><td>4.493</td></tr><tr><td>1.0</td><td>5.067</td><td>5.835</td><td>6.604</td></tr></tbody></table></div><p class="caption">Gamma buffer with shape 2 and scale 1. Columns are the target level of safety. Rows are navigation accuracy. Higher accuracy and a larger initial buffer both reduce the separation that still meets the target.</p><figure><img src="/figures/uam-reich-crm.png" alt="Collision risk curves for navigation accuracy and the initial separation buffer"><figcaption>Collision risk falls as navigation gets tighter and as the initial buffer grows. The curves are computed, not measured from UAM flights.</figcaption></figure></div></section>
+    </article>
+    
+    </main>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      function label() {
+        var light = document.documentElement.getAttribute("data-theme") === "light";
+        btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+      }
+      label();
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        label();
+      });
+    })();
+  </script>
+</body>
+</html>
