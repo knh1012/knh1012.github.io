@@ -1527,7 +1527,7 @@ def home() -> str:
         <div>
           <h3>Hierarchical Artificial Intelligence Multi-Agent Apparatus and Method for Processing Complex Queries</h3>
           <p class="where">Application 10-2026-0191749 · Korea Aerospace University Industry-Academic Cooperation Foundation</p>
-          <p>Inventors: Nahyun Kim and Seungjin Lee. Filed on 7 October 2026. This is an application, not a granted patent.</p>
+          <p>Inventors: Keumjin Lee, Nahyun Kim, Seungjin Lee. Filed on 7 October 2026. This is an application, not a granted patent.</p>
         </div>
         <p class="when">7 Oct 2026</p>
       </article>
