@@ -554,7 +554,7 @@ RESEARCH = [
     },
     {
         "slug": "sector-demand",
-        "title": "Spatio-temporal graph neural network based sector demand forecasting",
+        "title": "Spatio-Temporal Graph Neural Network-Based Sector Demand Forecasting",
         "nav": "Sector demand",
         "kicker": "KSAS Fall Conference, 2024",
         "period": "November 2024",
@@ -562,7 +562,7 @@ RESEARCH = [
         "role": "Sector graph, and the graph-transformer encoder",
         "paper": {
             "authors": "Seungjin Lee, Nahyun Kim, and Keumjin Lee. Presenting author: Seungjin Lee.",
-            "title": "Spatio-temporal graph neural network based sector demand forecasting",
+            "title": "Spatio-Temporal Graph Neural Network-Based Sector Demand Forecasting",
             "venue": "KSAS Fall Conference, November 2024, pp. 500–501",
             "links": [
                 ("DBpia", dbpia("NODE12061232")),
@@ -796,7 +796,7 @@ RESEARCH = [
     },
     {
         "slug": "self-rag",
-        "title": "RAG for aviation documents",
+        "title": "RAG for Aviation Documents",
         "nav": "AIP RAG",
         "kicker": "Internship and follow-on build",
         "period": "January 2025 – February 2025",
@@ -806,7 +806,7 @@ RESEARCH = [
         "metric": "RAGAS threshold 0.65",
         "cover": "/figures/aip-rag-crag-flow.png",
         "cover_alt": "CRAG loop with RAGAS retrieval scoring and strategy revision",
-        "description": "RAG for aviation documents. Parsing came from an SK Telecom internship; the retrieval loop was built afterward as CRAG with RAGAS scoring.",
+        "description": "RAG for Aviation Documents. Parsing came from an SK Telecom internship; the retrieval loop was built afterward as CRAG with RAGAS scoring.",
         "summary": "Aviation manuals mix Korean and English text with tables and figures. The pipeline has to parse that layout, search it, and answer with sources.",
         "role_text": "During the SK Telecom UAM Tech internship I owned document parsing for the aviation corpus. After the internship I developed that work into a CRAG pipeline: retrieve, score with RAGAS, and revise the search when the score falls to 0.65 or below.",
         "tags": ["CRAG", "AIP", "RAGAS", "Parsing"],
@@ -853,7 +853,7 @@ RESEARCH = [
     },
     {
         "slug": "skai",
-        "title": "SKAI: agentic monitoring system for flight dispatch",
+        "title": "SKAI: Agentic Monitoring System for Flight Dispatch",
         "nav": "SKAI",
         "kicker": "Applied research system",
         "period": "December 2025 – April 2026",
@@ -976,7 +976,7 @@ RESEARCH = [
     },
     {
         "slug": "ontology",
-        "title": "Ontology for irregular airline operations procedures",
+        "title": "Ontology for Irregular Airline Operations Procedures",
         "nav": "Ontology",
         "kicker": "Applied research",
         "period": "January 2026 – May 2026",
@@ -1081,7 +1081,7 @@ RESEARCH = [
     },
     {
         "slug": "aeroeye",
-        "title": "AeroEye: delay evidence and insurance clauses",
+        "title": "AeroEye: Delay Evidence and Insurance Clauses",
         "nav": "AeroEye",
         "kicker": "Applied project · grand prize",
         "period": "June 2026",
@@ -1199,7 +1199,7 @@ RESEARCH = [
     },
     {
         "slug": "touchdown",
-        "title": "Touchdown: a same-day plan from the arrival gate",
+        "title": "Touchdown: A Same-Day Plan from the Arrival Gate",
         "nav": "Touchdown",
         "kicker": "Hackathon · excellence award",
         "period": "August 2026",
@@ -1414,7 +1414,7 @@ def home() -> str:
     fall_2024 = "\n".join(
         [
             publication(
-                "Spatio-temporal graph neural network based sector demand forecasting",
+                "Spatio-Temporal Graph Neural Network-Based Sector Demand Forecasting",
                 "/research/sector-demand/",
                 "Seungjin Lee, Nahyun Kim, and Keumjin Lee.",
                 "KSAS Fall Conference, November 2024, pp. 500–501",
@@ -1449,7 +1449,7 @@ def home() -> str:
         [
             project(
                 "Dec 2025 – Apr 2026",
-                "SKAI: agentic monitoring system for flight dispatch",
+                "SKAI: Agentic Monitoring System for Flight Dispatch",
                 "/research/skai/",
                 "Startup · Aeronity, CTO",
                 "Frontend and backend for a multi-agent dispatcher monitor, deployed on a free Render server. Track, voice, procedures, and schedule repair. Shown at the 2nd Aviation Day in 2025.",
@@ -1457,7 +1457,7 @@ def home() -> str:
             ),
             project(
                 "Jan 2026 – May 2026",
-                "Ontology for irregular airline operations procedures",
+                "Ontology for Irregular Airline Operations Procedures",
                 "/research/ontology/",
                 "Aeronity",
                 "OCC scenario text was turned into an OWL ontology and checked with competency questions. gpt-4o-mini then answered a fire-procedure question from the SPARQL bindings instead of a generic briefing.",
@@ -1465,7 +1465,7 @@ def home() -> str:
             ),
             project(
                 "Jan 2025 – Feb 2025",
-                "RAG for aviation documents",
+                "RAG for Aviation Documents",
                 "/research/self-rag/",
                 f'Internship · <a href="{SKT}">SK Telecom</a>, UAM Tech',
                 "Document parsing during the internship, then a CRAG loop that scores retrieval with RAGAS and revises the search at or below 0.65.",
@@ -1504,7 +1504,7 @@ def home() -> str:
       <h2>Awards</h2>
       {award(
           "24 Jun 2026",
-          "Grand prize, Land Transport AI Solution Challenge",
+          "Grand Prize, Land Transport AI Solution Challenge",
           "Team lead, with Hangyeol Seon and Taejung Kwon",
           f'An agent that reads Incheon delay records, weather, and NOTAMs against travel-insurance clauses, and says whether a claim is plausible and on what basis. Awarded the grand prize. Covered in the <a href="{LAB_NEWS}">laboratory news</a>.',
           "/figures/award-aeroeye.jpg",
@@ -1513,7 +1513,7 @@ def home() -> str:
       )}
       {award(
           "14 Aug 2026",
-          "Excellence award, Korail X Incheon Airport hackathon 2026",
+          "Excellence Award, Korail X Incheon Airport Hackathon 2026",
           "Backend · flight, rail, and bus on an arrival day",
           "Touchdown plans the day from an Incheon arrival through rail and bus. The language model reads the request. A constraint solver writes the timetable. Excellence award.",
           "/figures/award-naeilro.jpg",
