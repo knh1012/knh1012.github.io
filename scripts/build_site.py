@@ -796,7 +796,7 @@ RESEARCH = [
     },
     {
         "slug": "self-rag",
-        "title": "A RAG pipeline for aviation AIP documents",
+        "title": "RAG for aviation documents",
         "nav": "AIP RAG",
         "kicker": "Internship and follow-on build",
         "period": "January 2025 – February 2025",
@@ -806,7 +806,7 @@ RESEARCH = [
         "metric": "RAGAS threshold 0.65",
         "cover": "/figures/aip-rag-crag-flow.png",
         "cover_alt": "CRAG loop with RAGAS retrieval scoring and strategy revision",
-        "description": "A RAG pipeline for aviation AIP-style documents. Parsing came from an SK Telecom internship; the retrieval loop was built afterward as CRAG with RAGAS scoring.",
+        "description": "RAG for aviation documents. Parsing came from an SK Telecom internship; the retrieval loop was built afterward as CRAG with RAGAS scoring.",
         "summary": "Aviation manuals mix Korean and English text with tables and figures. The pipeline has to parse that layout, search it, and answer with sources.",
         "role_text": "During the SK Telecom UAM Tech internship I owned document parsing for the aviation corpus. After the internship I developed that work into a CRAG pipeline: retrieve, score with RAGAS, and revise the search when the score falls to 0.65 or below.",
         "tags": ["CRAG", "AIP", "RAGAS", "Parsing"],
@@ -853,7 +853,7 @@ RESEARCH = [
     },
     {
         "slug": "skai",
-        "title": "SKAI: a multi-agent monitor for flight operations",
+        "title": "SKAI: agentic monitoring system for flight dispatch",
         "nav": "SKAI",
         "kicker": "Applied research system",
         "period": "December 2025 – April 2026",
@@ -976,7 +976,7 @@ RESEARCH = [
     },
     {
         "slug": "ontology",
-        "title": "A flight-operations ontology for agent routing",
+        "title": "Ontology for irregular airline operations procedures",
         "nav": "Ontology",
         "kicker": "Applied research",
         "period": "January 2026 – May 2026",
@@ -1449,7 +1449,7 @@ def home() -> str:
         [
             project(
                 "Dec 2025 – Apr 2026",
-                "SKAI: agentic monitoring for flight operations",
+                "SKAI: agentic monitoring system for flight dispatch",
                 "/research/skai/",
                 "Startup · Aeronity, CTO",
                 "Frontend and backend for a multi-agent dispatcher monitor, deployed on a free Render server. Track, voice, procedures, and schedule repair. Shown at the 2nd Aviation Day in 2025.",
@@ -1457,7 +1457,7 @@ def home() -> str:
             ),
             project(
                 "Jan 2026 – May 2026",
-                "Flight-operations ontology",
+                "Ontology for irregular airline operations procedures",
                 "/research/ontology/",
                 "Aeronity",
                 "OCC scenario text was turned into an OWL ontology and checked with competency questions. gpt-4o-mini then answered a fire-procedure question from the SPARQL bindings instead of a generic briefing.",
@@ -1465,7 +1465,7 @@ def home() -> str:
             ),
             project(
                 "Jan 2025 – Feb 2025",
-                "A RAG pipeline for aviation AIP documents",
+                "RAG for aviation documents",
                 "/research/self-rag/",
                 f'Internship · <a href="{SKT}">SK Telecom</a>, UAM Tech',
                 "Document parsing during the internship, then a CRAG loop that scores retrieval with RAGAS and revises the search at or below 0.65.",
