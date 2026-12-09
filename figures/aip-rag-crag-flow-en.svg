@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="580" viewBox="0 0 840 580" role="img" aria-labelledby="title description">
+  <title id="title">Corrective retrieval for aviation documents</title>
+  <desc id="description">Retrieve context for a user query and score it using a weighted average of context precision, relevance, and sufficiency. Generate an answer if the score exceeds 0.65. Otherwise, revise the search strategy and retrieve again.</desc>
+  <rect width="840" height="580" fill="#f7f9fc"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#16293c">
+    <text x="100" y="46" font-size="15" font-weight="700" letter-spacing="2" fill="#315a7d">AVIATION DOCUMENTS</text>
+    <text x="100" y="80" font-size="30" font-weight="700">Corrective retrieval workflow</text>
+
+    <g fill="#fff" stroke="#bccbd9">
+      <rect x="100" y="104" width="270" height="56" rx="10"/>
+      <rect x="470" y="104" width="270" height="56" rx="10"/>
+    </g>
+    <path d="M370 132H459M605 160V185M420 418V440M251 451V440H589V451" fill="none" stroke="#46617a" stroke-width="2.4"/>
+    <path d="M458 127L468 132L458 137Z M600 184L605 194L610 184Z M246 450L251 460L256 450Z M584 450L589 460L594 450Z" fill="#46617a"/>
+    <path d="M740 510H778V132H751" fill="none" stroke="#99501e" stroke-width="2.4" stroke-dasharray="6 4"/>
+    <path d="M752 127L742 132L752 137Z" fill="#99501e"/>
+
+    <text x="235" y="139" font-size="20" font-weight="700" text-anchor="middle">User query</text>
+    <text x="605" y="139" font-size="20" font-weight="700" text-anchor="middle">Retrieve context</text>
+
+    <rect x="100" y="196" width="640" height="222" rx="10" fill="#fff" stroke="#bccbd9"/>
+    <text x="124" y="227" font-size="22" font-weight="700">RAGAS retrieval quality assessment</text>
+    <text x="124" y="252" font-size="16" fill="#40566c">Final score: weighted average of three assessments.</text>
+    <g stroke="#dbe4ed">
+      <path d="M124 268H716M124 314H716M124 360H716"/>
+    </g>
+    <g font-size="16" font-weight="700">
+      <text x="124" y="294">Context precision</text>
+      <text x="124" y="340">Context relevance</text>
+      <text x="124" y="386">Context sufficiency</text>
+    </g>
+    <g font-size="16" fill="#40566c">
+      <text x="310" y="286">Label documents relevant or irrelevant, then</text>
+      <text x="310" y="305">calculate rank-weighted precision.</text>
+      <text x="310" y="332">Extract sentences needed to answer the query;</text>
+      <text x="310" y="351">divide by all sentences in the retrieved context.</text>
+      <text x="310" y="378">Judge whether the context can answer the query:</text>
+      <text x="310" y="397">sufficient = 1.0, partial = 0.5, insufficient = 0.0.</text>
+    </g>
+
+    <rect x="100" y="462" width="302" height="92" rx="10" fill="#eaf4fb" stroke="#9ebed6"/>
+    <rect x="438" y="462" width="302" height="92" rx="10" fill="#fdf1e7" stroke="#deb99c"/>
+    <text x="119" y="486" font-size="16" font-weight="700" fill="#315a7d">Score &gt; 0.65</text>
+    <text x="457" y="486" font-size="16" font-weight="700" fill="#874216">Score &#x2264; 0.65</text>
+    <text x="119" y="510" font-size="19" font-weight="700">Generate the answer</text>
+    <text x="457" y="510" font-size="19" font-weight="700">Revise search with an LLM</text>
+    <g font-size="15" fill="#40566c">
+      <text x="119" y="530">Answer using the retrieved context.</text>
+      <text x="457" y="530">Rewrite the query or adjust top-k,</text>
+      <text x="457" y="547">similarity cutoff, or metadata filters.</text>
+    </g>
+  </g>
+</svg>

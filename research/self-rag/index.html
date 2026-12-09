@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RAG for Aviation Documents · Nahyun Kim</title>
-  <meta name="description" content="RAG for Aviation Documents. Parsing came from an SK Telecom internship; the retrieval loop was built afterward as CRAG with RAGAS scoring.">
+  <meta name="description" content="Aviation document parsing at SK Telecom and a follow-on corrective retrieval-augmented generation prototype that checks retrieved context before answering.">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <script>
     try {
@@ -86,14 +86,14 @@
       </script>
       <h1>RAG for Aviation Documents</h1>
       
-      <p class="role-note">During the SK Telecom UAM Tech internship I owned document parsing for the aviation corpus. After the internship I developed that work into a CRAG pipeline: retrieve, score with RAGAS, and revise the search when the score falls to 0.65 or below.</p>
+      <p class="role-note">I developed the aviation document parser during my internship with SK Telecom’s UAM team. After the internship, I built a corrective retrieval-augmented generation (CRAG) prototype on top of that parsing work.</p>
       <ul class="chips"><li>CRAG</li><li>AIP</li><li>RAGAS</li><li>Parsing</li></ul>
-      <section class="block"><h2>Background</h2><div class="parts"><p>Operational questions land in aviation PDFs: AIP-style manuals, NOTAMs, ICAO material, and domestic operating standards. A commercial search product was not an option for the setting.</p>
-<p>A weak first retrieval still produces an answer. The pipeline has to say when the context is not enough and search again under a different strategy.</p></div></section>
-<section class="block"><h2>Methodology</h2><div class="parts"><figure><img src="/figures/aip-rag-crag-flow.png" alt="User query, retrieval, RAGAS quality score, answer above 0.65, or strategy revision and retrieve again"><figcaption>CRAG loop after parsing. Retrieval is scored with RAGAS. Above 0.65 the answer is written. At or below 0.65 the search strategy changes and retrieval runs again.</figcaption></figure><ol class="steps"><li><strong>Parse and index</strong>Aviation PDFs are parsed into searchable chunks, including tables and figures from the internship parsing work.</li>
-<li><strong>Retrieve</strong>The query is searched against that index.</li>
-<li><strong>Score with RAGAS</strong>Context precision, relevance, and sufficiency are combined into one score.</li>
-<li><strong>Answer or revise</strong>Above 0.65, generate the answer. At or below 0.65, rewrite the query or change top-k, the similarity threshold, or a metadata filter, then retrieve again.</li></ol></div></section>
+      <section class="block"><h2>Background</h2><div class="parts"><p>Operational guidance is spread across aviation PDFs, including Aeronautical Information Publication (AIP) materials, NOTAMs, ICAO documents, and domestic operating standards. Relevant information may appear in Korean or English prose, a table, or a figure on the same page.</p>
+<p>Even after those documents are indexed, a search can return passages that mention the right topic but do not answer the question. The follow-on prototype checks the retrieved context before using it to generate an answer.</p></div></section>
+<section class="block"><h2>Methodology</h2><div class="parts"><p>I parsed the PDFs into searchable chunks, taking tables and figures into account as well as running text. The prototype searches that index for passages relevant to the user’s question.</p>
+<p>The retrieval check uses a weighted average of three assessments: context precision measures how highly relevant documents rank, context relevance measures the share of retrieved sentences needed to answer the question, and context sufficiency checks whether the retrieved material can support an answer.</p>
+<p>If the combined score exceeds 0.65, the model generates an answer from the retrieved context. At or below 0.65, it rewrites the query or adjusts the number of results, similarity threshold, or metadata filters before searching again.</p><figure><img src="/figures/aip-rag-crag-flow-en.svg" alt="Corrective retrieval flow: retrieve and score context with RAGAS, answer above 0.65, or revise the search and retrieve again at or below 0.65."><figcaption>Corrective retrieval workflow. A weighted RAGAS score determines whether the prototype answers from the retrieved context or revises the search and tries again.</figcaption></figure></div></section>
+<section class="block"><h2>Results</h2><div class="parts"><p>The internship produced a parser for the aviation document corpus. The follow-on prototype added a retrieval quality check that can trigger a second search when the first set of passages is not enough to answer a question. The 0.65 cutoff is a routing rule, not a measure of answer accuracy.</p></div></section>
     </article>
     
     </main>
