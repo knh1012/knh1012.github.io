@@ -307,7 +307,21 @@ RESEARCH = [
                         "body": [
                             "The language model is not fine-tuned. The method is a fixed procedure plus tools. A plain connection to a live flight feed can answer where an aircraft is. It does not follow a situation-awareness procedure, the raw track overflows the context window, and a guessed airspace boundary pulls in the wrong flights.",
                             "The prompt checks the question before it reasons, then detects, classifies the event, and writes the terminal-area brief. The tools restrict the search to the descent or cruise segment where an abnormal event is plausible, turn one track into maneuver text, summarize the aircraft in one airspace, and return procedure geometry so the boundary is not guessed.",
-                            "The test set is 45 time points from March to May 2026 in the terminal areas of Jeju, Gwangju, Cheongju, and Gimhae, covering both abnormal and normal situations. M1 rejects an answer that is not valid JSON. M2 scores aircraft-event detection against expert labels. M3 scores the airspace-level description. Each case is asked three ways: a neutral brief, a false premise, and a question that presses the model to agree.",
+                            "Evaluation uses 45 time points from March to May 2026 in the terminal areas of Jeju, Gwangju, Cheongju, and Gimhae, covering both abnormal and normal situations. Accuracy is scored with M1–M3, and robustness is probed with three prompt variants, V0–V2.",
+                        ],
+                    },
+                    {
+                        "type": "table",
+                        "title": "Evaluation design",
+                        "caption": "M1–M3 score answer quality. V0–V2 ask the same case in three ways to test whether the model stays with the traffic picture.",
+                        "columns": ["Kind", "Code", "What it measures"],
+                        "rows": [
+                            ["Accuracy", "M1", "Rejects an answer that is not valid JSON"],
+                            ["Accuracy", "M2", "Aircraft-event detection against expert labels"],
+                            ["Accuracy", "M3", "Airspace-level description quality"],
+                            ["Robustness", "V0", "Neutral brief"],
+                            ["Robustness", "V1", "False-premise question"],
+                            ["Robustness", "V2", "Prompt that presses the model to agree"],
                         ],
                     },
                     {
