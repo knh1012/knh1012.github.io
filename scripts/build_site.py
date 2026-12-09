@@ -1446,7 +1446,6 @@ def publication(
     authors: str,
     venue: str,
     venue_href: str,
-    blurb: str,
     thumb: str = "",
     alt: str = "",
 ) -> str:
@@ -1463,7 +1462,6 @@ def publication(
         <h3><a href="{title_href}">{escape(title)}</a></h3>
         <p class="authors">{escape(authors)}</p>
         <p class="where"><a href="{venue_href}">{escape(venue)}</a></p>
-        <p>{escape(blurb)}</p>
       </div>
     </article>
     """
@@ -1523,7 +1521,6 @@ def home() -> str:
         "Nahyun Kim.",
         "M.S. thesis, Korea Aerospace University, 2026",
         "/research/sa4at/",
-        "Tool-augmented language-model agent for terminal-area monitoring. On 45 expert-labeled scenarios at four Korean airports, the aircraft-state score is 91.3% higher than a raw-track baseline. The same maneuver summary raises false alarms on normal flights.",
         "/figures/sa4at-live.jpg",
         "SA4AT live wall of terminal areas, weather, and aircraft state",
     )
@@ -1535,7 +1532,6 @@ def home() -> str:
                 "Nahyun Kim, Seungjin Lee, and Keumjin Lee. Presenting author: Nahyun Kim.",
                 "KSAS Spring Conference, 3 April 2025, pp. 379–380",
                 dbpia("NODE12340733"),
-                "Fine-tuned T5 assigns the Q-code from the Korean NOTAM remark. On 83,315 messages, accuracy is 0.98, against 0.0 before fine-tuning.",
                 "/figures/notam-message.png",
                 "A NOTAM message with the Q-code and remark marked",
             ),
@@ -1545,7 +1541,6 @@ def home() -> str:
                 "Seungjin Lee, Nahyun Kim, and Keumjin Lee. Presenting author: Seungjin Lee.",
                 "KSAS Spring Conference, 3 April 2025, pp. 373–374",
                 dbpia("NODE12340730"),
-                "The encoder reads the target track, nearby aircraft, and the flight plan, and predicts the next 10 minutes. Test MAE is 1.38 NM on x, 1.50 NM on y, and 1,024 ft in altitude.",
                 "/figures/trajectory-model.png",
                 "Trajectory encoder and flight-route encoder feeding a decoder",
             ),
@@ -1559,7 +1554,6 @@ def home() -> str:
                 "Seungjin Lee, Nahyun Kim, and Keumjin Lee.",
                 "KSAS Fall Conference, November 2024, pp. 500–501",
                 dbpia("NODE12061232"),
-                "A graph transformer and an LSTM forecast sector counts in the Incheon FIR. On the test set, MSE is 2.99 and MAE is 1.24.",
                 "/figures/sector-model.png",
                 "Graph transformer and a temporal encoder forecasting sector counts",
             ),
@@ -1569,7 +1563,6 @@ def home() -> str:
                 "Seungjin Lee, Nahyun Kim, and Keumjin Lee.",
                 "KSAS Fall Conference, 2024, pp. 290–291",
                 dbpia("NODE12061131"),
-                "A graph transformer estimates the instruction count from the track. Test MAE is 0.5448, against 0.7271 for an attention LSTM.",
                 "/figures/gnn-model.png",
                 "Graph transformer with gated residual connections",
             ),
@@ -1581,7 +1574,6 @@ def home() -> str:
         "Jooyoung Kim, Nahyun Kim, and Keumjin Lee.",
         "KSAS Fall Conference, 2023, pp. 563–564",
         dbpia("NODE11657988"),
-        "Reich collision risk on a 30 km Han River corridor. For a gamma buffer of shape 2, the separation that meets a target of 1e-9 runs from 0.523 min to 6.604 min as navigation accuracy goes from 0.1 to 1.0.",
         "/figures/uam-reich-crm.png",
         "Longitudinal collision risk curves and gamma buffers for UAM separation minima",
     )
