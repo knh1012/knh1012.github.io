@@ -594,7 +594,11 @@ th, td {
 
 th { color: var(--muted); font-weight: 600; }
 
-tr.hi td { background: var(--chip); }
+td.best {
+  font-weight: 700;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 16%, var(--card));
+}
 
 .table-wrap.wrap {
   overflow: hidden;

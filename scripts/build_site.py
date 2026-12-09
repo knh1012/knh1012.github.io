@@ -17,6 +17,63 @@ def paras(items: list[str]) -> str:
     return "\n".join(f"<p>{inline(item)}</p>" for item in items)
 
 
+def parse_score(text: str) -> float | None:
+    cleaned = text.strip().replace(",", "").replace("%", "").replace("+", "")
+    unit = cleaned.find(" ")
+    if unit != -1:
+        cleaned = cleaned[:unit]
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+
+def best_cells(section: dict) -> set[tuple[int, int]]:
+    if section.get("best_cells"):
+        return {(int(row), int(col)) for row, col in section["best_cells"]}
+
+    goal = section.get("score_goal", "max")
+    marked: set[tuple[int, int]] = set()
+
+    def mark_winners(candidates: list[tuple[float, int, int]]) -> None:
+        if not candidates:
+            return
+        target = min(v for v, _, _ in candidates) if goal == "min" else max(v for v, _, _ in candidates)
+        for value, row, col in candidates:
+            if value == target:
+                marked.add((row, col))
+
+    if "score_cols" in section:
+        for row_index, row in enumerate(section["rows"]):
+            candidates = []
+            for col in section["score_cols"]:
+                value = parse_score(row[col])
+                if value is not None:
+                    candidates.append((value, row_index, col))
+            mark_winners(candidates)
+        return marked
+
+    if "compare_rows" in section:
+        cfg = section["compare_rows"]
+        score_cols = cfg["score_cols"]
+        key_col = cfg.get("key_col")
+        groups: dict[object, list[int]] = {}
+        for row_index, row in enumerate(section["rows"]):
+            key = row[key_col] if key_col is not None else "__all__"
+            groups.setdefault(key, []).append(row_index)
+        for row_indexes in groups.values():
+            for col in score_cols:
+                candidates = []
+                for row_index in row_indexes:
+                    value = parse_score(section["rows"][row_index][col])
+                    if value is not None:
+                        candidates.append((value, row_index, col))
+                mark_winners(candidates)
+        return marked
+
+    return marked
+
+
 KSAS_SESSION = "https://ksas.or.kr/proceedings/2025a/SessionPaperList.asp?code=2233"
 KSAS_PDF = "https://ksas.or.kr/proceedings/2025a/data/%EC%B2%A8%EB%B6%804.%202025%EB%85%84%EB%8F%84%EC%B6%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C_%EB%85%BC%EB%AC%B8%EC%A7%91_All.pdf"
 SCHOLAR = "https://scholar.google.com/citations?user=o3Ga1UEAAAAJ&hl=en"
@@ -72,7 +129,7 @@ def layout(title: str, description: str, body: str, *, home: bool = False) -> st
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="{FONT}" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=17">
+  <link rel="stylesheet" href="/assets/styles.css?v=18">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -168,11 +225,14 @@ def render_piece(section: dict, *, top: bool) -> str:
         return f"{heading}<ol class=\"steps\">{items}</ol>"
     if kind == "table":
         heads = "".join(f"<th>{escape(col)}</th>" for col in section["columns"])
+        winners = best_cells(section)
         rows = []
-        for index, row in enumerate(section["rows"]):
-            cls = ' class="hi"' if index == section.get("highlight") else ""
-            cells = "".join(f"<td>{escape(cell)}</td>" for cell in row)
-            rows.append(f"<tr{cls}>{cells}</tr>")
+        for row_index, row in enumerate(section["rows"]):
+            cells = []
+            for col_index, cell in enumerate(row):
+                cls = ' class="best"' if (row_index, col_index) in winners else ""
+                cells.append(f"<td{cls}>{escape(cell)}</td>")
+            rows.append(f"<tr>{''.join(cells)}</tr>")
         wrap = "table-wrap wrap" if section.get("wrap") else "table-wrap"
         caption = section.get("caption")
         caption_html = f'<p class="caption">{inline(caption)}</p>' if caption else ""
@@ -356,7 +416,7 @@ RESEARCH = [
                             ["M2", "0.196", "0.375", "+0.179", "+91.3%"],
                             ["M3", "0.873", "0.905", "+0.032", "+3.7%"],
                         ],
-                        "highlight": 0,
+                        "score_cols": [1, 2],
                     },
                     {
                         "type": "table",
@@ -371,7 +431,7 @@ RESEARCH = [
                             ["Overall", "45", "M2", "0.196", "0.356", "0.375"],
                             ["", "", "M3", "0.873", "0.886", "0.905"],
                         ],
-                        "highlight": 4,
+                        "score_cols": [3, 4, 5],
                     },
                     {
                         "type": "table",
@@ -384,7 +444,7 @@ RESEARCH = [
                             ["M3", "B-RAW", "0.869", "0.796", "0.909"],
                             ["M3", "SA4AT", "0.893", "0.948", "0.894"],
                         ],
-                        "highlight": 1,
+                        "compare_rows": {"key_col": 0, "score_cols": [2, 3, 4]},
                     },
                     {
                         "type": "prose",
@@ -732,7 +792,8 @@ RESEARCH = [
                             ["Graph transformer", "0.5448", "0.5644"],
                             ["Attention LSTM", "0.7271", "0.9110"],
                         ],
-                        "highlight": 0,
+                        "compare_rows": {"score_cols": [1, 2]},
+                        "score_goal": "min",
                     }
                 ],
             },
