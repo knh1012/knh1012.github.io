@@ -72,7 +72,7 @@ def layout(title: str, description: str, body: str, *, home: bool = False) -> st
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="{FONT}" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=16">
+  <link rel="stylesheet" href="/assets/styles.css?v=17">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -300,9 +300,10 @@ RESEARCH = [
                         "type": "figures",
                         "items": [
                             {
-                                "src": "/figures/sa4at-comprehension.png",
-                                "alt": "Flow from automated alerts through comprehension to an operational picture for the dispatcher",
-                                "caption": "Comprehension sits between individual alerts and the dispatcher’s operational picture: interpret aircraft behavior and the terminal-area traffic state together.",
+                                "src": "/figures/sa4at-comprehension.png?v=2",
+                                "class": "figure-compact",
+                                "alt": "Before and with SA4AT: alerts that need manual interpretation versus an agent that delivers an integrated operational picture",
+                                "caption": "Before: alerts still leave the dispatcher to assemble the picture. With SA4AT: the agent detects events, reads the terminal-area operation, and returns an integrated briefing.",
                             }
                         ],
                     },

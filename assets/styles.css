@@ -626,6 +626,12 @@ figure img {
   background: #fff;
 }
 
+figure.figure-compact {
+  width: min(100%, 640px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
 figcaption {
   color: var(--faint);
   font-size: 0.9rem;
