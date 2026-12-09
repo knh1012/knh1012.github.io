@@ -1134,7 +1134,7 @@ RESEARCH = [
     },
     {
         "slug": "ontology",
-        "title": "Ontology for Irregular Airline Operations Procedures",
+        "title": "Ontology for Irregular Operations Manual in Airline",
         "nav": "Ontology",
         "kicker": "Applied research",
         "period": "January 2026 – May 2026",
@@ -1175,25 +1175,20 @@ RESEARCH = [
                         ],
                     },
                     {
-                        "type": "steps",
-                        "title": "Construction",
-                        "items": [
-                            {"title": "Augment the scenario", "body": "The raw scenario is rewritten as a complete step list. Nouns and verbs are pulled out as semantic units, not as split tokens."},
-                            {"title": "Glossary", "body": "Repeated nouns and verbs become a term list. Frequency and an explanation filter class candidates. Terms that are not about the scenario are dropped."},
-                            {"title": "Classes", "body": "A class-hierarchy agent keeps only is-a links, groups candidates such as communication channels, and writes a shallow OWL hierarchy in Manchester syntax. New parent classes are marked."},
-                            {"title": "Properties", "body": "Relations between concepts become object properties. Values attached to a concept become data properties."},
-                            {"title": "Axioms", "body": "Constraints that the scenario states in natural language are encoded and mapped onto the classes and properties."},
-                            {"title": "Competency questions", "body": "From the design purpose — what an operations officer must collect and do in each emergency — the model writes competency questions and abstracts named entities out of them."},
-                            {"title": "Check", "body": "A validation agent reads the glossary, classes, data properties, and object properties against the rules for that stage. Competency questions are translated to SPARQL, test individuals are added, and the query is run. The final check uses a reasoner, OOPS!, and the competency-question tests."},
+                        "type": "prose",
+                        "body": [
+                            "Construction is a six-step loop. The scenario is rewritten as a complete step list, a glossary of domain terms is built, and those terms become a class hierarchy, object and data properties, and axioms. Competency questions are then translated to SPARQL, and a reasoner plus OOPS! tests the encoding.",
+                            "If a check fails, the earlier stages are revised and the loop runs again, so the ontology is refined rather than written in a single pass.",
                         ],
                     },
                     {
                         "type": "figures",
                         "items": [
                             {
-                                "src": "/figures/ontology-process.png",
-                                "alt": "Ontology construction process from scenario text through glossary, class hierarchy, properties, axioms, competency questions, and SPARQL validation",
-                                "caption": "Construction path: scenario text, glossary, class hierarchy, object and data properties, axioms, competency questions, then SPARQL validation.",
+                                "src": "/figures/ontology-modeling-process.png",
+                                "class": "figure-compact",
+                                "alt": "Six-step ontology modeling process from scenario augmentation through glossary, classes, properties, axioms, and validation, with an iterate-and-refine loop",
+                                "caption": "Ontology modeling process: augment the scenario, build a glossary, define classes and properties, add axioms, then check and validate, iterating as needed.",
                             }
                         ],
                     },
@@ -1208,6 +1203,16 @@ RESEARCH = [
                         "body": [
                             "The reported connection test uses gpt-4o-mini against the finished static ontology. Procedure questions can be asked once the encoding is in place, but the ontology itself is still a schema, not a live operational graph.",
                             "This project therefore stops at connecting that static ontology to a language model. Later work is to populate a knowledge graph from live operational data under the same ontology, so a language model can read the current situation as context rather than only the encoded procedures.",
+                        ],
+                    },
+                    {
+                        "type": "figures",
+                        "items": [
+                            {
+                                "src": "/figures/ontology-sparql-plan.png",
+                                "alt": "Query flow from a flight question through entity extraction, aircraft data, SPARQL over the ontology, and a planning agent that writes unit-level actions",
+                                "caption": "Connection test: a flight question is parsed, aircraft facts are retrieved, SPARQL is run over the ontology, and a planning agent turns those bindings into a structured action plan.",
+                            }
                         ],
                     },
                 ],
@@ -1592,7 +1597,7 @@ def home() -> str:
             ),
             project(
                 "Jan 2026 – May 2026",
-                "Ontology for Irregular Airline Operations Procedures",
+                "Ontology for Irregular Operations Manual in Airline",
                 "/research/ontology/",
                 "Aeronity",
                 "OCC scenario text was modeled as an OWL ontology with a language-model construction pipeline and checked with competency questions.",
