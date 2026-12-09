@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="542" viewBox="0 0 540 488" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="379" viewBox="0 0 540 488" role="img" aria-labelledby="title desc">
   <title id="title">How AeroEye uses flight evidence and policy clauses</title>
   <desc id="desc">One agent retrieves historical operating records and relevant insurance clauses. Before departure it matches route and month delay patterns to coverage and exclusions. After a delay it checks the observed duration and cause against the policy and flags missing evidence. The insurer decides the claim.</desc>
   <rect width="540" height="488" rx="8" fill="#fafaf8"/>

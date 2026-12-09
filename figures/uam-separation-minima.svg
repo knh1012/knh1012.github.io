@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="456" viewBox="0 0 540 410" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="319" viewBox="0 0 540 410" role="img" aria-labelledby="title desc">
   <title id="title">Minimum planned separation by navigation tolerance</title>
   <desc id="desc">Reich model estimates in minutes for three safety targets, assuming a gamma buffer of shape 2 and scale 1. At the strictest target, ten to the minus nine, the estimate rises from 0.523 to 6.604 minutes as tolerance increases from 0.1 to 1.0 minute. Exact values are in the accompanying table.</desc>
   <rect width="540" height="410" rx="8" fill="#fafaf8"/>

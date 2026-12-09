@@ -129,7 +129,7 @@ def layout(title: str, description: str, body: str, *, home: bool = False) -> st
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="{FONT}" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=19">
+  <link rel="stylesheet" href="/assets/styles.css?v=20">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -938,7 +938,7 @@ RESEARCH = [
                         "type": "figures",
                         "items": [{
                             "src": "/figures/uam-separation-minima.svg",
-                            "class": "figure-compact",
+                            "class": "figure-diagram",
                             "enlarge": True,
                             "alt": "Separation estimates rise across five navigation tolerances. At a 1.0-minute tolerance the three safety targets require 5.067, 5.835 and 6.604 minutes, respectively. All values are available in the table below.",
                             "caption": "Reich model estimates for a gamma entry buffer with shape 2 and scale 1. Each line connects the five tolerances evaluated at one target level of safety.",
@@ -1298,7 +1298,7 @@ RESEARCH = [
                         "type": "figures",
                         "items": [{
                             "src": "/figures/aeroeye-evidence-flow.svg",
-                            "class": "figure-compact",
+                            "class": "figure-diagram",
                             "enlarge": True,
                             "alt": "Historical Incheon departure records, weather and NOTAMs join policy clauses from six insurers. The agent uses route-level evidence to rank policies and a specific flight record to screen a claim.",
                             "caption": "AeroEye reports whether a claim appears payable, appears not payable, or needs more information. The insurer makes the final decision.",
@@ -1404,7 +1404,7 @@ RESEARCH = [
                         "type": "figures",
                         "items": [{
                             "src": "/figures/touchdown-finals-route.svg",
-                            "class": "figure-compact",
+                            "class": "figure-diagram",
                             "enlarge": True,
                             "alt": "Proposed itinerary: VJ862 arrives at Incheon at 09:40. AREX and KTX connect via Seoul to a bakery stop in Daejeon, then KTX and a taxi reach Paradise Hotel Busan at 17:30, before the 18:00 deadline. Selected leg times are listed below.",
                             "caption": "English reconstruction of the itinerary shown in the finals. Times are scheduled, not observed; station spacing is schematic.",
