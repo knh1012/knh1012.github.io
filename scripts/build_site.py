@@ -343,7 +343,7 @@ RESEARCH = [
         "description": "A tool-augmented language-model agent for terminal-area situation awareness, with an expert-labeled evaluation of accuracy and robustness.",
         "summary": "Can a tool-using language model identify abnormal aircraft and brief the traffic picture in a terminal area, and can the evaluation show where that system still fails?",
         "role_text": "This thesis is my own work, from the problem statement through the evaluation. I formulated terminal-area situation awareness as a comprehension task, designed the prompts and the supporting tools, built the 45-scenario set, and measured both accuracy and robustness.",
-        "tags": ["Situation Awareness", "AI Agent", "Prompt", "Tool calling", "ADS-B Data", "Flight Monitoring"],
+        "tags": ["Situation Awareness", "AI Agent", "Prompting", "Tool calling", "ADS-B Data", "Flight Monitoring"],
         "sections": [
             {
                 "type": "group",
@@ -542,9 +542,29 @@ RESEARCH = [
                         "type": "prose",
                         "body": [
                             "The corpus is NOTAMs issued in the Korean flight information region from January 2019 through September 2024. Reissued, replaced, and cancelled messages are removed, and only messages with a correctly assigned Q-code are kept. That leaves 83,315 messages, split 6:2:2 into train, validation, and test.",
-                            "The model is T5, an encoder–decoder. The encoder reads the remark with self-attention. The decoder writes the Q-code one token at a time, using cross-attention over the remark. Training minimizes cross-entropy with Adam and an exponential learning-rate decay. Hyperparameters are chosen by Bayesian optimization.",
                         ],
-                    }
+                    },
+                    {
+                        "type": "table",
+                        "title": "Training setup",
+                        "caption": "Hyperparameters used to fine-tune T5 for NOTAM Q-code prediction. The learning rate, weight decay, and exponential decay were selected by Bayesian optimization.",
+                        "columns": ["Setting", "Value"],
+                        "rows": [
+                            ["Loss", "CrossEntropy Loss"],
+                            ["Optimizer", "Adam"],
+                            ["Batch Size", "12"],
+                            ["Epoch", "5"],
+                            ["Learning Rate", "0.00015"],
+                            ["Weight Decay", "6.08109"],
+                            ["Exponential Decay", "0.99"],
+                        ],
+                    },
+                    {
+                        "type": "prose",
+                        "body": [
+                            "The model is T5, an encoder–decoder. The encoder reads the remark with self-attention, and the decoder writes the Q-code one token at a time with cross-attention over the remark. Training used the setup above: CrossEntropy loss, Adam, batch size 12, five epochs, learning rate 0.00015, weight decay 6.08109, and exponential decay 0.99.",
+                        ],
+                    },
                 ],
             },
             {
