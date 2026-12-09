@@ -349,7 +349,7 @@ RESEARCH = [
                     },
                     {
                         "type": "table",
-                        "title": "Overall gain versus B-RAW",
+                        "title": "Accuracy results on all 45 scenarios",
                         "caption": "B-RAW passes unprocessed tracks. C-FULL-A (SA4AT) is the proposed tool-using agent. Overall M2 moves from 0.196 to 0.375 (+0.179, +91.3%). Overall M3 moves from 0.873 to 0.905 (+0.032, +3.7%).",
                         "columns": ["Metric", "B-RAW", "C-FULL-A (SA4AT)", "Δ", "Relative Δ"],
                         "rows": [
@@ -360,7 +360,7 @@ RESEARCH = [
                     },
                     {
                         "type": "table",
-                        "title": "By GT type",
+                        "title": "Accuracy results by scenario type",
                         "caption": "B-RAW passes unprocessed tracks. B-PROMPT (revised) adds task instructions without the tools. C-FULL-A (SA4AT) is the proposed tool-using agent. Runs are the number of cases in each GT slice.",
                         "columns": ["GT type", "Runs", "Metric", "B-RAW", "B-PROMPT (revised)", "C-FULL-A (SA4AT)"],
                         "rows": [
@@ -375,7 +375,7 @@ RESEARCH = [
                     },
                     {
                         "type": "table",
-                        "title": "Three ways of asking",
+                        "title": "Robustness results on all 45 scenarios",
                         "caption": "Averaged across V0–V2, M2 rises from 0.189 to 0.407 (+115.5%) and M3 from 0.858 to 0.912 (+6.3%). The largest gap is the false-premise condition, where M2 moves from 0.033 to 0.423.",
                         "columns": ["Metric", "Model", "V0 neutral", "V1 false premise", "V2 pressure"],
                         "rows": [
