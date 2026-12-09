@@ -278,7 +278,12 @@ def render_sections(sections: list[dict]) -> str:
 
 
 def research_page(page: dict) -> str:
-    tags = "".join(f"<li>{escape(tag)}</li>" for tag in page["tags"])
+    tag_items = page.get("tags") or []
+    tags_html = (
+        f'<ul class="chips">{"".join(f"<li>{escape(tag)}</li>" for tag in tag_items)}</ul>'
+        if tag_items
+        else ""
+    )
     paper = page.get("paper")
     paper_html = ""
     if paper:
@@ -320,7 +325,7 @@ def research_page(page: dict) -> str:
       <h1>{escape(page["title"])}</h1>
       {paper_html}
       {role_html}
-      <ul class="chips">{tags}</ul>
+      {tags_html}
       {render_sections(page["sections"])}
     </article>
     """
@@ -882,9 +887,9 @@ RESEARCH = [
         "metric": "Han River corridor, about 30 km",
         "cover": "/figures/uam-reich-crm.png",
         "cover_alt": "Collision risk against navigation accuracy and the initial separation buffer",
-        "description": "Longitudinal separation minima for urban air mobility on a Han River corridor, from the Reich collision risk model.",
-        "summary": "Early UAM operations need a longitudinal separation in a shared corridor. The paper derives that minimum from the Reich collision risk model.",
-        "role_text": "Jooyoung Kim led the study. I contributed as an undergraduate research assistant, and my responsibility was data preprocessing for the collision-risk calculation.",
+        "description": "A Reich collision risk model study estimating longitudinal separation minima for urban air mobility on a Han River corridor.",
+        "summary": "The study estimates how much time two successive urban air mobility flights need between them to meet a target level of safety.",
+        "role_text": "I preprocessed the data used in the collision-risk calculations as an undergraduate research assistant. Jooyoung Kim led and presented the study.",
         "tags": ["UAM", "Collision Risk Model", "Longitudinal Separation"],
         "sections": [
             {
@@ -894,8 +899,7 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "Urban air mobility is being prepared for early commercial service, and safety comes before capacity. As the service grows, the corridor has to carry more flights, for longer, and faster. Separation is the traffic-management piece of that safety case.",
-                            "Inside a corridor the first separation is strategic: flights are spaced in the plan. If that fails, surveillance supports a tactical separation. This paper estimates the longitudinal minimum for two UAM aircraft in trail, using the Reich collision risk model.",
+                            "This study estimates the minimum planned time gap between two urban air mobility (UAM) aircraft flying in sequence on the same corridor. That gap supports strategic separation during flight planning. Tactical separation, by contrast, uses surveillance to respond when the planned spacing is lost.",
                         ],
                     }
                 ],
@@ -907,8 +911,8 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "This is a numerical risk model, not a learned one. The measured segment is the Han River corridor from Gimpo Bridge to Yeongdong Bridge, about 30 km, flown at 100 knots. Aircraft size is taken from the Joby S4. Overlap probabilities on the lateral and vertical axes are set to 1. Relative speeds are scaled from an ICAO working paper. The initial extra buffer follows a gamma distribution, and the separation lost along the segment follows a Laplace distribution. Navigation accuracy is varied, and the minimum separation is the value that meets a target level of safety.",
-                            "The case reported below uses a gamma buffer with shape 2 and scale 1. Separation is in minutes. A smaller accuracy number is the tighter navigation: an accuracy of 1.0 means the flight-time error stays inside one minute with probability 95 percent.",
+                            "The study applies the Reich collision risk model to a scenario along the roughly 30 km Han River corridor from Gimpo Bridge to Yeongdong Bridge. It assumes a speed of 100 knots, uses Joby S4 dimensions, sets lateral and vertical overlap probabilities to one, and scales relative speeds from an ICAO working paper.",
+                            "The model represents the extra spacing at corridor entry with a gamma distribution and the separation lost along the corridor with a Laplace distribution. It varies the navigation time-error tolerance and calculates the minimum planned separation that meets each target level of safety. A lower tolerance means tighter navigation: at 1.0 minute, the flight-time error is within one minute with 95% probability.",
                         ],
                     }
                 ],
@@ -920,15 +924,14 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "Collision risk falls as navigation accuracy tightens and as the initial extra buffer grows. For a gamma buffer of shape 2 and scale 1, the longitudinal separation that still meets a target of 1e-9 runs from 0.523 min at accuracy 0.1 to 6.604 min at accuracy 1.0.",
-                            "Those minima are computed from the Reich model, not measured from UAM flights, so the paper treats them as conservative. A later tactical layer that uses live surveillance could reduce them further.",
+                            "At a target level of safety of 10⁻⁹, the model estimates a minimum separation of 0.523 minutes with a 0.1-minute navigation tolerance and 6.604 minutes with a 1.0-minute tolerance. These values assume a gamma buffer with shape 2 and scale 1.",
                         ],
                     },
                     {
                         "type": "table",
-                        "title": "Separation that meets the target, minutes",
-                        "caption": "Gamma buffer with shape 2 and scale 1. Columns are the target level of safety. Rows are navigation accuracy. Higher accuracy and a larger initial buffer both reduce the separation that still meets the target.",
-                        "columns": ["Accuracy", "1e-7", "1e-8", "1e-9"],
+                        "title": "Minimum longitudinal separation (min)",
+                        "caption": "Rows show navigation time-error tolerances in minutes; columns show target levels of safety. The initial buffer follows a gamma distribution with shape 2 and scale 1.",
+                        "columns": ["Tolerance", "10⁻⁷", "10⁻⁸", "10⁻⁹"],
                         "rows": [
                             ["0.1", "0.370", "0.447", "0.523"],
                             ["0.3", "1.317", "1.548", "1.778"],
@@ -943,9 +946,16 @@ RESEARCH = [
                         "items": [
                             {
                                 "src": "/figures/uam-reich-crm.png",
-                                "alt": "Collision risk curves for navigation accuracy and the initial separation buffer",
-                                "caption": "Collision risk falls as navigation gets tighter and as the initial buffer grows. The curves are computed, not measured from UAM flights.",
+                                "alt": "Modeled collision risk decreases as navigation tightens and the initial spacing buffer grows.",
+                                "caption": "The Reich model estimates lower longitudinal collision risk with tighter navigation and a larger initial spacing buffer.",
                             }
+                        ],
+                    },
+                    {
+                        "type": "prose",
+                        "title": "Scope and limitations",
+                        "body": [
+                            "The minima are numerical estimates under the stated assumptions, not measurements from UAM flights. The paper treats them as conservative and identifies surveillance-based tactical separation as a possible way to reduce the required planned spacing. It does not quantify that reduction.",
                         ],
                     },
                 ],
@@ -967,7 +977,7 @@ RESEARCH = [
         "description": "Aviation document parsing at SK Telecom and a follow-on corrective retrieval-augmented generation prototype that checks retrieved context before answering.",
         "summary": "Aviation documents mix Korean and English prose with tables and figures. A document assistant needs to extract that material and check whether it has found enough evidence to answer a question.",
         "role_text": "I developed the aviation document parser during my internship with SK Telecom’s UAM team. After the internship, I built a corrective retrieval-augmented generation (CRAG) prototype on top of that parsing work.",
-        "tags": ["CRAG", "AIP", "RAGAS", "Parsing"],
+        "tags": [],
         "sections": [
             {
                 "type": "group",
@@ -1035,7 +1045,7 @@ RESEARCH = [
         "description": "An orchestrated multi-agent monitor for airline dispatchers. Specialist agents fetch track, voice, and procedure evidence, and the frontend shows the answer beside the flight.",
         "summary": "A dispatcher question refers to a flight, a radio exchange, and a procedure at the same time. The system has to decide which evidence to fetch.",
         "role_text": "I built the frontend and the backend, wired the multi-agent orchestration for airline-dispatcher monitoring, and deployed the running service on a free Render server. The same build was demonstrated in public.",
-        "tags": ["Multi-agent", "Frontend", "Backend", "Render"],
+        "tags": [],
         "sections": [
             {
                 "type": "group",
@@ -1158,7 +1168,7 @@ RESEARCH = [
         "description": "Irregular operations-control scenarios were modeled as an OWL ontology using a language-model construction pipeline.",
         "summary": "The ontology is modeled from operations-control scenario text with a language model, then checked with competency questions.",
         "role_text": "I assembled the operations-control scenarios and used a language model to encode them as an ontology checked by competency questions.",
-        "tags": ["Ontology", "SPARQL", "LLM"],
+        "tags": [],
         "sections": [
             {
                 "type": "group",
@@ -1250,10 +1260,10 @@ RESEARCH = [
         "metric": "Grand prize, 24 Jun 2026",
         "cover": "/figures/aeroeye-screen.png",
         "cover_alt": "Insurance recommendation and a delay-claim explanation",
-        "description": "A single agent that recommends travel insurance and reads a delay claim from Incheon records, weather, NOTAMs, and six insurers' clauses.",
-        "summary": "A coverage reading has to cite a retrieved clause and a measured delay. Cause explains the flight. It does not decide the claim by itself.",
-        "role_text": "I led the Korea Aerospace University and KAIST team and designed the agent. The verdict has to follow a retrieved clause and the measured delay.",
-        "tags": ["Tool use", "Insurance", "Incheon"],
+        "description": "A travel insurance prototype that recommends policies before departure and screens delay claims using historical Incheon records and retrieved policy clauses.",
+        "summary": "AeroEye combines historical flight-delay evidence and policy clauses to support travel insurance recommendations and preliminary claim screening.",
+        "role_text": "I led the joint Korea Aerospace University and KAIST team and designed the agent for policy recommendation and preliminary claim screening.",
+        "tags": [],
         "sections": [
             {
                 "type": "group",
@@ -1262,24 +1272,7 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "Delay cover turns on how long the aircraft waited and on why. Someone comparing policies does not have that route's delay history next to the clause. After the delay, the departure record, the weather, the NOTAM, and the clause are still four separate documents.",
-                            "The competition brief treated that split as the barrier. Passengers miss the filing window, the document list is long, and airline liability is easy to mix up with the insurance clause. AeroEye is a first reading of both moments in one dialogue.",
-                        ],
-                    },
-                    {
-                        "type": "pair",
-                        "title": "Two questions, one agent",
-                        "items": [
-                            {
-                                "label": "Before departure",
-                                "title": "Which policy fits this route",
-                                "body": "A route and a month out of Incheon. The agent reads which delay causes dominate that month, then opens the delay clause of each of six insurers: AXA, DB, KB, Lina Life, Samsung Fire, and Hyundai Marine. The reply ranks a product and names the minimum delay and the exclusions to check before buying.",
-                            },
-                            {
-                                "label": "After a delay",
-                                "title": "Whether this flight is claimable",
-                                "body": "A past departure, named by date, scheduled time, and flight number. The agent reads that flight's delay and recorded cause, then sets the minutes against the clause minimum and the exclusions. The last line is one of three: payable, not payable, or needs more information.",
-                            },
+                            "AeroEye supports two travel insurance decisions: comparing policies before departure and assessing a possible claim after a delay. Passengers need both operational evidence and policy wording, but flight records, weather reports, aeronautical notices (NOTAMs), and coverage terms are kept separately. The prototype brings those sources into one conversation.",
                         ],
                     },
                 ],
@@ -1289,39 +1282,12 @@ RESEARCH = [
                 "title": "Methodology",
                 "parts": [
                     {
-                        "type": "steps",
-                        "title": "Order of a reading",
-                        "items": [
-                            {"title": "Name the flight or the route", "body": "A claim needs a date, a scheduled time, and a flight number, or a destination and an airline. A recommendation needs the destination and the month."},
-                            {"title": "Read the operational record", "body": "One tool returns a single Incheon departure from 2019–2023. Another returns the delay-cause counts for that route and month. Both read local files."},
-                            {"title": "Add weather and NOTAM when the cause needs them", "body": "METAR and TAF for RKSI, and NOTAMs active at the airport and time, also from 2019–2023 files. They explain the delay. Coverage still follows the clause."},
-                            {"title": "Open the clause body", "body": "The table of contents locates the delay article. The answer may quote only the article text. A recommendation has to open that article for every insurer, six in all."},
-                            {"title": "Write the verdict last", "body": "Compare the recorded minutes with the clause minimum and the exclusions. Cause stays in the explanation. Payable, not payable, or needs more information comes after that comparison, and the reply says the insurer makes the decision."},
+                        "type": "prose",
+                        "body": [
+                            "A single ReAct agent retrieves operational evidence and insurance clauses through separate tools. The operational tools read Incheon departures from 2019–2023 and can retrieve archived weather reports and forecasts (METAR and TAF) and NOTAMs active at the time. The policy tool reads article text from PDFs parsed and cached in SQLite. The agent can quote only the clauses the tool returns.",
+                            "For a recommendation, the agent combines historical delay-cause counts for the requested route and month with the relevant articles from six insurers: AXA, DB, KB, Lina Life, Samsung Fire, and Hyundai Marine. It ranks options and identifies the delay thresholds and exclusions to check.",
+                            "For claim screening, the agent retrieves the departure record and compares the recorded delay with the policy’s minimum duration and exclusions. Weather and NOTAMs help explain the recorded cause. The agent then reports whether the claim appears payable, appears not payable, or needs more information; the insurer makes the final determination.",
                         ],
-                    },
-                    {
-                        "type": "figures",
-                        "items": [
-                            {
-                                "src": "/figures/aeroeye-architecture.png",
-                                "alt": "One agent between Incheon weather, delay statistics, NOTAMs, and six insurers",
-                                "caption": "One ReAct agent. Incheon delay records, RKSI METAR/TAF, and NOTAMs on the left. Six insurer PDFs on the right. The reply is a risk note, a recommendation, a clause summary, a verdict, and the documents the clause names.",
-                            }
-                        ],
-                    },
-                    {
-                        "type": "table",
-                        "title": "What each lookup is allowed to say",
-                        "caption": "The agent calls these tools. It does not browse for a clause, and it does not call a live feed. Policy PDFs are parsed into chapters and articles and cached in SQLite.",
-                        "columns": ["Lookup", "Window", "Returns"],
-                        "rows": [
-                            ["One departure", "Incheon, 2019–2023", "Delay minutes and recorded cause"],
-                            ["Route and month", "Same departures", "Which causes dominate"],
-                            ["METAR and TAF", "RKSI, 2019–2023", "Weather at departure time"],
-                            ["NOTAM", "Active at that time", "Runway, airspace, facility limits"],
-                            ["Policy clause", "Six insurer PDFs", "Article text the answer may quote"],
-                        ],
-                        "highlight": -1,
                     },
                 ],
             },
@@ -1330,27 +1296,31 @@ RESEARCH = [
                 "title": "Results",
                 "parts": [
                     {
-                        "type": "figures",
-                        "items": [
-                            {
-                                "src": "/figures/aeroeye-screen.png",
-                                "alt": "A September Incheon to Kansai insurance recommendation beside a claim reading for a 273-minute delay",
-                                "caption": "Competition demonstration. Left: a September Incheon–Kansai trip, with Hyundai Marine first because traffic-flow delay is common that month. Right: SC4088 on 27 June 2022, 273 minutes against a four-hour clause, with the documents and the next step.",
-                            }
+                        "type": "prose",
+                        "body": [
+                            "The competition demonstration illustrated both workflows: a policy recommendation for a planned trip and a preliminary claim assessment for a historical delay.",
                         ],
                     },
                     {
-                        "type": "bullets",
-                        "title": "Bounds",
-                        "items": [
-                            "A departure outside 2019–2023, or outside Incheon, has nothing to retrieve. The tools are files, not a live operations feed.",
-                            "The model runs at temperature 0. A clause the tool did not return stays out of the answer. The closing line says the reading is a first pass.",
-                            "Weather and operations are described with a fixed tag list, so a rare compound cause can fall through. There is no labeled set of past claims, so the three-way verdict is unmeasured.",
+                        "type": "table",
+                        "title": "Competition demonstration",
+                        "wrap": True,
+                        "columns": ["Case", "Prototype output"],
+                        "rows": [
+                            ["Policy choice: Incheon to Kansai in September", "Ranked Hyundai Marine first, citing the historical frequency of traffic-flow delays on the route in that month."],
+                            ["Claim screening: SC4088 on 27 June 2022", "Compared a recorded 273-minute delay with a four-hour policy threshold, indicated that compensation appeared likely, and listed supporting documents and next steps."],
+                        ],
+                    },
+                    {
+                        "type": "prose",
+                        "title": "Scope and limitations",
+                        "body": [
+                            "The prototype uses local historical files rather than live feeds. Its departure lookup covers only Incheon departures from 2019–2023. Fixed cause categories may miss unusual combinations of contributing factors. The team did not measure claim-screening accuracy against labeled historical claims.",
                         ],
                     },
                     {
                         "type": "note",
-                        "body": "Grand prize on 24 June 2026 at the Land Transport AI Solution Challenge, with Hangyeol Seon and Taejung Kwon. Korea Aerospace University and KAIST.",
+                        "body": "Grand Prize, Land Transport AI Solution Challenge, 24 June 2026. Teammates: Hangyeol Seon and Taejung Kwon.",
                     },
                 ],
             },
@@ -1368,10 +1338,10 @@ RESEARCH = [
         "metric": "Excellence award, 14 Aug 2026",
         "cover": "/figures/touchdown-plan.png",
         "cover_alt": "A same-day itinerary from an Incheon arrival through Daejeon to Busan",
-        "description": "Touchdown plans the day from an Incheon arrival through rail and bus. A language model reads the request, and CP-SAT writes the timetable.",
-        "summary": "A visitor should not open a separate app for the airport, the train, and the last mile. One request should come back as a timed chain.",
-        "role_text": "I built the flight, rail, and bus retrieval the solver reads: Incheon arrivals, AREX and KTX, and the express-bus timetable.",
-        "tags": ["CP-SAT", "Rail", "Incheon"],
+        "description": "A same-day itinerary planning prototype that combines natural-language requests, Incheon flight arrivals, and scheduled rail and bus connections using CP-SAT.",
+        "summary": "Touchdown turns a traveler’s request into a same-day itinerary by pairing language-model request parsing with constraint-based scheduling.",
+        "role_text": "I built the backend retrieval for Incheon flight arrivals, AREX and KTX schedules, and express-bus timetables. These sources supplied candidate connections to the planner.",
+        "tags": [],
         "sections": [
             {
                 "type": "group",
@@ -1380,8 +1350,7 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "A visitor landing at Incheon still opens one app for the airport, another for the train or the bus, and another for the last mile. Immigration time and a late inbound flight move every connection after them. Outside Seoul the chain is longer, and each app only knows its own leg.",
-                            "Touchdown is the finals entry for that gap. One request, from the gate to a stop the same day, with the transfer times written down.",
+                            "Touchdown is a hackathon prototype for planning a same-day journey from an Incheon Airport arrival to a traveler’s destination. Airport and ground transport services provide schedules separately, but the feasibility of each connection depends on the preceding leg. A late arrival or a longer immigration queue can affect every onward connection.",
                         ],
                     }
                 ],
@@ -1391,37 +1360,12 @@ RESEARCH = [
                 "title": "Methodology",
                 "parts": [
                     {
-                        "type": "steps",
-                        "title": "How a plan is built",
-                        "items": [
-                            {"title": "Read the request", "body": "Preference and trip agents turn the Korean text into hard constraints, such as the flight and a deadline, and into soft weights, such as fewer transfers. A place agent asks a follow-up when the stop is vague, then resolves it with Google Places or a local catalog."},
-                            {"title": "Collect the timed options", "body": "Incheon arrivals come from the airport open data. AREX and KTX come from the rail timetable. Express buses come from TAGO, and from a local timetable when that API is not approved."},
-                            {"title": "Solve the chain", "body": "OR-Tools CP-SAT keeps only chains that meet the hard constraints. It writes three alternatives: one that keeps the shape of the plan, one that prefers comfort, and one that prefers cost."},
-                            {"title": "Name what a delay moves", "body": "A delay or a cancellation is pushed through the travel graph. Nodes already past, or locked by a confirmed booking, stay put. The rest are marked for a new solve."},
+                        "type": "prose",
+                        "body": [
+                            "Touchdown separates request interpretation from timetable construction. Language-model agents extract fixed requirements, such as an inbound flight and an arrival deadline, and preferences, such as fewer transfers. A rule-based Korean parser is available when no model key is configured. If a stop is ambiguous, the planner asks for clarification and resolves it through Google Places or a local catalog.",
+                            "The backend assembles candidate legs from Incheon Airport open data, AREX and KTX timetables, and TAGO express-bus data where available. OR-Tools CP-SAT selects combinations that meet the fixed requirements and presents three alternatives: one close to the requested plan, one prioritizing comfort, and one prioritizing cost.",
+                            "A separate travel graph tracks which legs a delay or cancellation affects. Completed legs and confirmed bookings stay fixed; affected legs that can still change are marked for replanning.",
                         ],
-                    },
-                    {
-                        "type": "figures",
-                        "items": [
-                            {
-                                "src": "/figures/touchdown-architecture.png",
-                                "alt": "Bus, airport, and rail feeds feeding a planner that writes a timetable and three alternatives",
-                                "caption": "Finals diagram. Bus, airport, and rail on the left. The request on the right. The code splits the box into preference extraction, candidate retrieval, and the CP-SAT solver.",
-                            }
-                        ],
-                    },
-                    {
-                        "type": "table",
-                        "title": "What each feed is allowed to say",
-                        "caption": "The solver sees only these candidates. A language-model key is optional. With no key, Korean rules extract the preference.",
-                        "columns": ["Feed", "Source", "Returns"],
-                        "rows": [
-                            ["Incheon flights", "Airport open data", "Arrival time and terminal"],
-                            ["AREX and KTX", "Rail timetable", "Timed train options"],
-                            ["Express bus", "TAGO or a local file", "Timed bus options"],
-                            ["Stops", "Places or a catalog", "Coordinates and hours"],
-                        ],
-                        "highlight": -1,
                     },
                 ],
             },
@@ -1430,27 +1374,35 @@ RESEARCH = [
                 "title": "Results",
                 "parts": [
                     {
-                        "type": "figures",
-                        "items": [
-                            {
-                                "src": "/figures/touchdown-plan.png",
-                                "alt": "Itinerary for VJ862 from Incheon through Daejeon to a Busan hotel",
-                                "caption": "Finals demonstration. VJ862 at 09:40, immigration, AREX to Seoul Station, KTX 103 to Daejeon, Seongsimdang, then KTX 85 and a taxi to Paradise Hotel Busan at 17:30.",
-                            }
+                        "type": "prose",
+                        "body": [
+                            "The finals demonstration showed a same-day itinerary from flight VJ862 at Incheon to Paradise Hotel Busan, with a stop at Seongsimdang in Daejeon. The proposed hotel arrival was 17:30, before the traveler’s 18:00 deadline.",
                         ],
                     },
                     {
-                        "type": "bullets",
-                        "title": "Bounds",
-                        "items": [
-                            "The same deck showed a 47-minute inbound delay and a later KTX. The build marks which nodes that delay moves. It does not yet write the replacement timetable.",
-                            "TAGO train and bus calls need a separate approval. Without it, those legs are read from the local timetable.",
-                            "The demonstration is one scripted day, not a scored set of trips.",
+                        "type": "table",
+                        "title": "Selected legs from the finals itinerary",
+                        "wrap": True,
+                        "columns": ["Time (KST)", "Itinerary leg"],
+                        "rows": [
+                            ["09:40", "VJ862 arrives at Incheon Terminal 1"],
+                            ["11:10–11:53", "AREX to Seoul Station"],
+                            ["12:08–14:10", "KTX 103 to Daejeon"],
+                            ["14:28–14:55", "Stop at Seongsimdang bakery"],
+                            ["15:14–16:44", "KTX 85 to Busan"],
+                            ["16:55–17:30", "Taxi to Paradise Hotel Busan"],
+                        ],
+                    },
+                    {
+                        "type": "prose",
+                        "title": "Scope and limitations",
+                        "body": [
+                            "The finals slides also illustrated a 47-minute inbound delay and a later KTX departure. The prototype identifies which legs a delay affects but does not yet generate a replacement timetable. When TAGO access is unavailable, the relevant rail and bus lookups fall back to local timetables. The demonstration covered a single scripted journey; it was not a benchmark across multiple trips.",
                         ],
                     },
                     {
                         "type": "note",
-                        "body": "Excellence award on 14 August 2026 at the Korail × Incheon Airport hackathon. Team Touchdown Korea: Seowon Lee, Taejung Kwon, Nahyun Kim, and Seungwoo Baek.",
+                        "body": "Excellence Award, Korail × Incheon Airport Hackathon, 14 August 2026. Team Touchdown Korea: Seowon Lee, Taejung Kwon, Nahyun Kim, and Seongwoo Baik.",
                     },
                 ],
             },
@@ -1486,15 +1438,13 @@ def publication(
     """
 
 
-def project(period: str, title: str, href: str, where: str, blurb: str, tags: list[str]) -> str:
-    chips = "".join(f"<li>{escape(tag)}</li>" for tag in tags)
+def project(period: str, title: str, href: str, where: str, blurb: str) -> str:
     return f"""
     <article class="entry">
       <div>
         <h3><a href="{href}">{escape(title)}</a></h3>
         <p class="where">{where}</p>
         <p>{escape(blurb)}</p>
-        <ul class="chips">{chips}</ul>
       </div>
       <p class="when">{escape(period)}</p>
     </article>
@@ -1604,7 +1554,6 @@ def home() -> str:
                 "/research/skai/",
                 "AI Engineer · Aeronity startup project",
                 "Developed a multi-agent monitoring system for flight dispatcher.",
-                ["Startup", "Multi-agent", "Render"],
             ),
             project(
                 "Jan 2026 – May 2026",
@@ -1612,7 +1561,6 @@ def home() -> str:
                 "/research/ontology/",
                 "AI Engineer · Aeronity startup project",
                 "Modeled irregular operations scenarios as an OWL ontology with a language-model construction pipeline. Validated the encoding with competency questions and SPARQL.",
-                ["Ontology", "SPARQL"],
             ),
             project(
                 "Jan 2025 – Feb 2025",
@@ -1620,7 +1568,6 @@ def home() -> str:
                 "/research/self-rag/",
                 f'Internship · <a href="{SKT}">SK Telecom</a>, UAM Tech',
                 "Developed aviation-document parsing pipelines.",
-                ["Internship", "CRAG", "AIP"],
             ),
         ]
     )

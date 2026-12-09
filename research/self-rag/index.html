@@ -87,7 +87,7 @@
       <h1>RAG for Aviation Documents</h1>
       
       <p class="role-note">I developed the aviation document parser during my internship with SK Telecom’s UAM team. After the internship, I built a corrective retrieval-augmented generation (CRAG) prototype on top of that parsing work.</p>
-      <ul class="chips"><li>CRAG</li><li>AIP</li><li>RAGAS</li><li>Parsing</li></ul>
+      
       <section class="block"><h2>Background</h2><div class="parts"><p>Operational guidance is spread across aviation PDFs, including Aeronautical Information Publication (AIP) materials, NOTAMs, ICAO documents, and domestic operating standards. Relevant information may appear in Korean or English prose, a table, or a figure on the same page.</p>
 <p>Even after those documents are indexed, a search can return passages that mention the right topic but do not answer the question. The follow-on prototype checks the retrieved context before using it to generate an answer.</p></div></section>
 <section class="block"><h2>Methodology</h2><div class="parts"><p>I parsed the PDFs into searchable chunks, taking tables and figures into account as well as running text. The prototype searches that index for passages relevant to the user’s question.</p>
