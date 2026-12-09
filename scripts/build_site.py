@@ -1139,14 +1139,14 @@ RESEARCH = [
         "kicker": "Applied research",
         "period": "January 2026 – May 2026",
         "setting": "Aeronity",
-        "role": "Ontology construction and LLM grounding",
-        "card": "OCC scenario text became an OWL ontology. A language model then answered procedure questions from SPARQL over competency questions.",
+        "role": "Ontology construction with an LLM",
+        "card": "OCC scenario text was modeled as an OWL ontology with a language-model construction pipeline and checked with competency questions.",
         "metric": "SPARQL over competency questions",
         "cover": "/figures/ontology-process.png",
         "cover_alt": "Pipeline from scenario text to glossary, classes, properties, axioms, competency questions, and SPARQL validation",
-        "description": "How abnormal operations-control scenarios were turned into an OWL ontology and used to ground a language-model answer.",
-        "summary": "The ontology is built from operations-control scenario text, checked with competency questions, and queried so a language model answers from those bindings rather than from a generic briefing.",
-        "role_text": "I assembled the operations-control scenarios, encoded them as an ontology checked by competency questions, and grounded the language model so that its answers are taken from the SPARQL bindings.",
+        "description": "Irregular operations-control scenarios were modeled as an OWL ontology using a language-model construction pipeline.",
+        "summary": "The ontology is modeled from operations-control scenario text with a language model, then checked with competency questions.",
+        "role_text": "I assembled the operations-control scenarios and used a language model to encode them as an ontology checked by competency questions.",
         "tags": ["Ontology", "SPARQL", "LLM"],
         "sections": [
             {
@@ -1156,8 +1156,8 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "A procedure question answered from memory comes back as a generic briefing. The operations-control scenarios already state what an officer must collect and do in each emergency. This ontology is built so the answer can be taken from those scenarios.",
-                            "The source text is scenario write-ups of abnormal operations-control situations. Those write-ups come from the airline OCC materials: the IROPS manual, the IROPS checklist, the SIPOC of OCC work, and the irregular-operations decision table.",
+                            "The operations-control scenarios already state what an officer must collect and do in each emergency. The source text is scenario write-ups of abnormal operations-control situations, taken from airline OCC materials: the IROPS manual, the IROPS checklist, the SIPOC of OCC work, and the irregular-operations decision table.",
+                            "I used a language model to model those scenarios as an OWL ontology, rather than writing the class hierarchy and properties only by hand.",
                         ],
                     }
                 ],
@@ -1206,31 +1206,8 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "The reported connection test uses gpt-4o-mini. The model does not answer the procedure question from memory alone. It searches competency questions, takes the SPARQL attached to the best match, and writes the answer from the query bindings.",
-                            "On “What information must the operations control officer collect when a fire occurs?”, the same model without the ontology listed a generic set: location, cause and extent, crew and passenger counts, immediate response, weather, and the safety of the aircraft and surroundings.",
-                            "With the ontology, the search returned competency question 1.2 and its SPARQL. The query returned five information types from the TBox.",
-                        ],
-                    },
-                    {
-                        "type": "table",
-                        "title": "Fire incident, competency question 1.2",
-                        "caption": "Bindings returned for the operations officer’s collection list. The model’s written answer named the first three and dropped fire cause and smoke or flame condition.",
-                        "columns": ["Class", "Label"],
-                        "rows": [
-                            ["FireLocation", "화재 부위"],
-                            ["OccurrenceLocation", "발생 위치"],
-                            ["SuppressionStatus", "진압 여부"],
-                            ["FireCause", "화재 원인"],
-                            ["SmokeFlameCondition", "연기·화염 상태"],
-                        ],
-                        "highlight": -1,
-                    },
-                    {
-                        "type": "prose",
-                        "title": "What changed in the answer",
-                        "body": [
-                            "A second question asked which document guides the accident report after a ground fire. Without the ontology the model named a generic accident-reporting guideline. With the ontology it named the emergency procedure manual that the competency question retrieves.",
-                            "The test shows the gain and the remaining gap. The query is tied to the procedure, but the final sentence can still omit bindings that the SPARQL already returned. The ontology supplies the checklist. It does not by itself force the model to copy every row.",
+                            "The reported connection test uses gpt-4o-mini against the finished static ontology. Procedure questions can be asked once the encoding is in place, but the ontology itself is still a schema, not a live operational graph.",
+                            "This project therefore stops at connecting that static ontology to a language model. Later work is to populate a knowledge graph from live operational data under the same ontology, so a language model can read the current situation as context rather than only the encoded procedures.",
                         ],
                     },
                 ],
@@ -1618,7 +1595,7 @@ def home() -> str:
                 "Ontology for Irregular Airline Operations Procedures",
                 "/research/ontology/",
                 "Aeronity",
-                "OCC scenario text was turned into an OWL ontology and checked with competency questions. gpt-4o-mini then answered a fire-procedure question from the SPARQL bindings instead of a generic briefing.",
+                "OCC scenario text was modeled as an OWL ontology with a language-model construction pipeline and checked with competency questions.",
                 ["Ontology", "SPARQL"],
             ),
             project(

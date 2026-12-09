@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ontology for Irregular Airline Operations Procedures · Nahyun Kim</title>
-  <meta name="description" content="How abnormal operations-control scenarios were turned into an OWL ontology and used to ground a language-model answer.">
+  <meta name="description" content="Irregular operations-control scenarios were modeled as an OWL ontology using a language-model construction pipeline.">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <script>
     try {
@@ -86,10 +86,10 @@
       </script>
       <h1>Ontology for Irregular Airline Operations Procedures</h1>
       
-      <p class="role-note">I assembled the operations-control scenarios, encoded them as an ontology checked by competency questions, and grounded the language model so that its answers are taken from the SPARQL bindings.</p>
+      <p class="role-note">I assembled the operations-control scenarios and used a language model to encode them as an ontology checked by competency questions.</p>
       <ul class="chips"><li>Ontology</li><li>SPARQL</li><li>LLM</li></ul>
-      <section class="block"><h2>Background</h2><div class="parts"><p>A procedure question answered from memory comes back as a generic briefing. The operations-control scenarios already state what an officer must collect and do in each emergency. This ontology is built so the answer can be taken from those scenarios.</p>
-<p>The source text is scenario write-ups of abnormal operations-control situations. Those write-ups come from the airline OCC materials: the IROPS manual, the IROPS checklist, the SIPOC of OCC work, and the irregular-operations decision table.</p></div></section>
+      <section class="block"><h2>Background</h2><div class="parts"><p>The operations-control scenarios already state what an officer must collect and do in each emergency. The source text is scenario write-ups of abnormal operations-control situations, taken from airline OCC materials: the IROPS manual, the IROPS checklist, the SIPOC of OCC work, and the irregular-operations decision table.</p>
+<p>I used a language model to model those scenarios as an OWL ontology, rather than writing the class hierarchy and properties only by hand.</p></div></section>
 <section class="block"><h2>Methodology</h2><div class="parts"><p>Each scenario keeps its identifier and title. The construction agents read the full document and keep the original Korean wording of the operational terms.</p>
 <p>The engineering method is METHONTOLOGY, with the checks used in LOT and Ontology Development 101. A language model is the construction tool, not the source of the operational facts. The stages are specification, knowledge acquisition, conceptualization, formalization, implementation, and evaluation.</p>
 <p>Each stage has a generation agent and a check. The glossary, class hierarchy, data properties, and object properties are checked for the rules of that stage. Axioms and rules are written in natural language, encoded, and checked again. The final check is a reasoner, OOPS!, and competency-question tests.</p><h3>Construction</h3><ol class="steps"><li><strong>Augment the scenario</strong>The raw scenario is rewritten as a complete step list. Nouns and verbs are pulled out as semantic units, not as split tokens.</li>
@@ -99,10 +99,8 @@
 <li><strong>Axioms</strong>Constraints that the scenario states in natural language are encoded and mapped onto the classes and properties.</li>
 <li><strong>Competency questions</strong>From the design purpose — what an operations officer must collect and do in each emergency — the model writes competency questions and abstracts named entities out of them.</li>
 <li><strong>Check</strong>A validation agent reads the glossary, classes, data properties, and object properties against the rules for that stage. Competency questions are translated to SPARQL, test individuals are added, and the query is run. The final check uses a reasoner, OOPS!, and the competency-question tests.</li></ol><figure><img src="/figures/ontology-process.png" alt="Ontology construction process from scenario text through glossary, class hierarchy, properties, axioms, competency questions, and SPARQL validation"><figcaption>Construction path: scenario text, glossary, class hierarchy, object and data properties, axioms, competency questions, then SPARQL validation.</figcaption></figure></div></section>
-<section class="block"><h2>Results</h2><div class="parts"><p>The reported connection test uses gpt-4o-mini. The model does not answer the procedure question from memory alone. It searches competency questions, takes the SPARQL attached to the best match, and writes the answer from the query bindings.</p>
-<p>On “What information must the operations control officer collect when a fire occurs?”, the same model without the ontology listed a generic set: location, cause and extent, crew and passenger counts, immediate response, weather, and the safety of the aircraft and surroundings.</p>
-<p>With the ontology, the search returned competency question 1.2 and its SPARQL. The query returned five information types from the TBox.</p><h3>Fire incident, competency question 1.2</h3><div class="table-wrap"><table><thead><tr><th>Class</th><th>Label</th></tr></thead><tbody><tr><td>FireLocation</td><td>화재 부위</td></tr><tr><td>OccurrenceLocation</td><td>발생 위치</td></tr><tr><td>SuppressionStatus</td><td>진압 여부</td></tr><tr><td>FireCause</td><td>화재 원인</td></tr><tr><td>SmokeFlameCondition</td><td>연기·화염 상태</td></tr></tbody></table></div><p class="caption">Bindings returned for the operations officer’s collection list. The model’s written answer named the first three and dropped fire cause and smoke or flame condition.</p><h3>What changed in the answer</h3><p>A second question asked which document guides the accident report after a ground fire. Without the ontology the model named a generic accident-reporting guideline. With the ontology it named the emergency procedure manual that the competency question retrieves.</p>
-<p>The test shows the gain and the remaining gap. The query is tied to the procedure, but the final sentence can still omit bindings that the SPARQL already returned. The ontology supplies the checklist. It does not by itself force the model to copy every row.</p></div></section>
+<section class="block"><h2>Results</h2><div class="parts"><p>The reported connection test uses gpt-4o-mini against the finished static ontology. Procedure questions can be asked once the encoding is in place, but the ontology itself is still a schema, not a live operational graph.</p>
+<p>This project therefore stops at connecting that static ontology to a language model. Later work is to populate a knowledge graph from live operational data under the same ontology, so a language model can read the current situation as context rather than only the encoded procedures.</p></div></section>
     </article>
     
     </main>
