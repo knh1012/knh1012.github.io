@@ -667,6 +667,13 @@ RESEARCH = [
                 "title": "Results",
                 "parts": [
                     {
+                        "type": "prose",
+                        "body": [
+                            "The held-out flights are scored with mean squared error and mean absolute error on each coordinate of the ten-minute forecast. Horizontal error is 1.38 NM on x and 1.50 NM on y; altitude error is 1,024 ft. Those figures are the full ten-minute horizon at 10-second spacing, not a one-step residual.",
+                            "The paper treats that accuracy as enough to support trajectory-based operations and air traffic flow management, and notes weather as the next input to add.",
+                        ],
+                    },
+                    {
                         "type": "table",
                         "title": "Ten-minute forecast, test set",
                         "caption": "Mean squared error and mean absolute error on the held-out flights. Horizontal error is in nautical miles. Altitude error is in feet.",
@@ -748,6 +755,13 @@ RESEARCH = [
                 "title": "Results",
                 "parts": [
                     {
+                        "type": "prose",
+                        "body": [
+                            "On the test split, the sector-count forecast has mean squared error 2.99 and mean absolute error 1.24. The score is for eight five-minute steps ahead on the ten domestic sectors, given twelve past steps from those sectors and the terminal areas beneath them.",
+                            "The paper reads that error as small enough for air traffic flow management and for staffing, and points to normalization layers and teacher forcing as the next training changes.",
+                        ],
+                    },
+                    {
                         "type": "table",
                         "title": "Incheon FIR sector counts, test set",
                         "caption": "Test-set error of the sector-count forecast.",
@@ -826,6 +840,13 @@ RESEARCH = [
                 "title": "Results",
                 "parts": [
                     {
+                        "type": "prose",
+                        "body": [
+                            "On the held-out tracks, the graph transformer estimates instruction count with MAE 0.5448 and MSE 0.5644. An attention encoder–decoder LSTM trained with the same loss, optimizer, learning-rate decay, and split has MAE 0.7271 and MSE 0.9110. The graph model is better on both metrics.",
+                            "The paper treats that gap as evidence that the trajectory graph is a usable proxy for the instruction log, and notes graph oversampling as the next way to grow the 1,440-track set.",
+                        ],
+                    },
+                    {
                         "type": "table",
                         "title": "Instruction count, test set",
                         "caption": "Both models are trained with mean squared error, Adam, exponential learning-rate decay, and the same split.",
@@ -896,6 +917,13 @@ RESEARCH = [
                 "type": "group",
                 "title": "Results",
                 "parts": [
+                    {
+                        "type": "prose",
+                        "body": [
+                            "Collision risk falls as navigation accuracy tightens and as the initial extra buffer grows. For a gamma buffer of shape 2 and scale 1, the longitudinal separation that still meets a target of 1e-9 runs from 0.523 min at accuracy 0.1 to 6.604 min at accuracy 1.0.",
+                            "Those minima are computed from the Reich model, not measured from UAM flights, so the paper treats them as conservative. A later tactical layer that uses live surveillance could reduce them further.",
+                        ],
+                    },
                     {
                         "type": "table",
                         "title": "Separation that meets the target, minutes",
