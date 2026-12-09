@@ -410,7 +410,7 @@ RESEARCH = [
                     {
                         "type": "table",
                         "title": "Accuracy results on all 45 scenarios",
-                        "caption": "B-RAW passes unprocessed tracks. C-FULL-A (SA4AT) is the proposed tool-using agent. Overall M2 moves from 0.196 to 0.375 (+0.179, +91.3%). Overall M3 moves from 0.873 to 0.905 (+0.032, +3.7%).",
+                        "caption": "Overall accuracy on the full 45-scenario set: how much SA4AT improves M2 and M3 over the raw-track baseline. Relative gains are +91.3% on M2 and +3.7% on M3.",
                         "columns": ["Metric", "B-RAW", "C-FULL-A (SA4AT)", "Δ", "Relative Δ"],
                         "rows": [
                             ["M2", "0.196", "0.375", "+0.179", "+91.3%"],
@@ -421,7 +421,7 @@ RESEARCH = [
                     {
                         "type": "table",
                         "title": "Accuracy results by scenario type",
-                        "caption": "B-RAW passes unprocessed tracks. B-PROMPT (revised) adds task instructions without the tools. C-FULL-A (SA4AT) is the proposed tool-using agent. Runs are the number of cases in each GT slice.",
+                        "caption": "Accuracy broken down by ground-truth type. Most of the SA4AT gain sits on abnormal cases; on normal cases the prompt-only baseline can still score higher on M2.",
                         "columns": ["GT type", "Runs", "Metric", "B-RAW", "B-PROMPT (revised)", "C-FULL-A (SA4AT)"],
                         "rows": [
                             ["Abnormal (≥1)", "30", "M2", "0.260", "0.434", "0.530"],
@@ -436,7 +436,7 @@ RESEARCH = [
                     {
                         "type": "table",
                         "title": "Robustness results on all 45 scenarios",
-                        "caption": "Averaged across V0–V2, M2 rises from 0.189 to 0.407 (+115.5%) and M3 from 0.858 to 0.912 (+6.3%). The largest gap is the false-premise condition, where M2 moves from 0.033 to 0.423.",
+                        "caption": "Robustness on the same 45 scenarios under three prompt styles. Averaged across V0–V2, M2 rises from 0.189 to 0.407 (+115.5%); the largest gap is the false-premise case, where M2 moves from 0.033 to 0.423.",
                         "columns": ["Metric", "Model", "V0 neutral", "V1 false premise", "V2 pressure"],
                         "rows": [
                             ["M2", "B-RAW", "0.296", "0.033", "0.238"],
@@ -449,8 +449,8 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "The normal-scenario M2 of 0.067 is the same finding as an A/B test of the maneuver-text tool. Once climb, descent, and turn are all that remain, the size and the place of the change are gone, and a normal flight is pushed toward an abnormal label.",
-                            "The revision replaces that summary with a traffic-picture image. The tool fixes the airspace boundary, selects flights by flow and minimum altitude, and renders the lookback tracks in the style of a surveillance display.",
+                            "The remaining gap is the normal slice: when no abnormal event is present, M2 can stay low and a normal flight can still be pushed toward an abnormal label.",
+                            "To raise accuracy on those normal scenarios, I am running A/B tests and iterative improvements on the agent’s evidence tools and prompting, and that work is still in progress.",
                         ],
                     },
                     {
