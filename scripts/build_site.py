@@ -295,7 +295,17 @@ RESEARCH = [
                             "Dispatchers already receive automated alerts for events such as holding and go-around. They still have to read those alerts one by one and assemble a traffic picture. They also watch their own airline most closely, so an aircraft ahead, from another airline, is easy to miss until it affects their flight.",
                             "I defined the missing step as comprehension, the middle of the three situation-awareness stages. From position, altitude, and speed, the system should say whether an aircraft is holding or going around, and it should describe how the terminal area is operating. The scope is the terminal maneuvering area, where aircraft interact most.",
                         ],
-                    }
+                    },
+                    {
+                        "type": "figures",
+                        "items": [
+                            {
+                                "src": "/figures/sa4at-comprehension.png",
+                                "alt": "Flow from automated alerts through comprehension to an operational picture for the dispatcher",
+                                "caption": "Comprehension sits between individual alerts and the dispatcher’s operational picture: interpret aircraft behavior and the terminal-area traffic state together.",
+                            }
+                        ],
+                    },
                 ],
             },
             {
