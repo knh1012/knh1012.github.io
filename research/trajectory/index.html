@@ -90,7 +90,7 @@
         <p class="where"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12340730">KSAS Spring Conference, 3 April 2025, pp. 373–374</a></p>
         
       <p class="role-note">Seungjin Lee led the study and presented it. Working with him, I represented neighboring aircraft as a graph and implemented the transformer encoder that attends over the target track and its surrounding traffic.</p>
-      <ul class="chips"><li>Transformer</li><li>Trajectory</li><li>Flight plan</li></ul>
+      <ul class="chips"><li>Multi-modal model</li><li>Trajectory Prediction</li><li>Air Traffic Management</li></ul>
       <section class="block"><h2>Background</h2><div class="parts"><p>Trajectory prediction feeds trajectory-based operations and air traffic flow management. Most learned predictors take one aircraft&#x27;s past track and emit a future track. Weather and the aircraft around it move the path, so that history is a weak signal on its own.</p>
 <p>The paper predicts the future track from three inputs at once: the target&#x27;s past track, the past tracks of nearby aircraft, and the flight plan.</p></div></section>
 <section class="block"><h2>Methodology</h2><div class="parts"><p>The flights are Gimpo–Jeju and Jeju–Gimpo in August 2019: 1,814 flights one way and 1,609 the other. The input is 2 minutes of the target at 10-second spacing, every neighbor inside 30 NM, and the flight plan as an ordered list of the departure airport, waypoints, and the arrival airport. The output is the next 10 minutes, again at 10 seconds. The split is 6:2:2.</p>

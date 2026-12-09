@@ -623,7 +623,7 @@ RESEARCH = [
         "description": "A multimodal transformer that predicts the next 10 minutes from the target track, nearby aircraft, and the flight plan.",
         "summary": "A track history alone is a weak forecast once weather and surrounding traffic matter. The model also reads neighbors and the filed route.",
         "role_text": "Seungjin Lee led the study and presented it. Working with him, I represented neighboring aircraft as a graph and implemented the transformer encoder that attends over the target track and its surrounding traffic.",
-        "tags": ["Transformer", "Trajectory", "Flight plan"],
+        "tags": ["Multi-modal model", "Trajectory Prediction", "Air Traffic Management"],
         "sections": [
             {
                 "type": "group",
@@ -705,7 +705,7 @@ RESEARCH = [
         "description": "Sector-demand forecasting that reads the airspace as a graph and the demand history as a sequence.",
         "summary": "Flow management needs the future count in each sector. The model reads neighboring sectors together with the recent count history.",
         "role_text": "Seungjin Lee led the study. Working with him, I represented the sector network as a graph and implemented the graph-transformer encoder that weights neighboring sectors.",
-        "tags": ["Graph transformer", "Demand", "LSTM"],
+        "tags": ["Air Traffic Flow Management", "Demand Forecasting", "Spatio Temporal Graph Neural Network"],
         "sections": [
             {
                 "type": "group",
@@ -783,7 +783,7 @@ RESEARCH = [
         "description": "Estimating how many heading instructions were issued from the trajectory graph.",
         "summary": "Instruction count is a workload measure, and the instruction log is the hard dataset. The model estimates the count from the track.",
         "role_text": "Seungjin Lee is the first author, and I presented the paper. Working with him, I represented each trajectory as a graph and implemented the graph-transformer encoder, including the gated residual connection that limits over-smoothing.",
-        "tags": ["Graph transformer", "ATC", "Workload"],
+        "tags": ["Air Traffic Control", "Trajectory Analysis", "Graph Neural Network"],
         "sections": [
             {
                 "type": "group",
@@ -864,7 +864,7 @@ RESEARCH = [
         "description": "Longitudinal separation minima for urban air mobility on a Han River corridor, from the Reich collision risk model.",
         "summary": "Early UAM operations need a longitudinal separation in a shared corridor. The paper derives that minimum from the Reich collision risk model.",
         "role_text": "Jooyoung Kim led the study. I contributed as an undergraduate research assistant, and my responsibility was data preprocessing for the collision-risk calculation.",
-        "tags": ["UAM", "Collision risk", "Separation"],
+        "tags": ["UAM", "Collision Risk Model", "Longitudinal Separation"],
         "sections": [
             {
                 "type": "group",

@@ -90,7 +90,7 @@
         <p class="where"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12061232">KSAS Fall Conference, November 2024, pp. 500–501</a></p>
         
       <p class="role-note">Seungjin Lee led the study. Working with him, I represented the sector network as a graph and implemented the graph-transformer encoder that weights neighboring sectors.</p>
-      <ul class="chips"><li>Graph transformer</li><li>Demand</li><li>LSTM</li></ul>
+      <ul class="chips"><li>Air Traffic Flow Management</li><li>Demand Forecasting</li><li>Spatio Temporal Graph Neural Network</li></ul>
       <section class="block"><h2>Background</h2><div class="parts"><p>Air traffic flow management keeps demand from exceeding what a sector can accept. That job needs a capacity number and a forecast of how many aircraft will be there. This paper builds the forecast.</p></div></section>
 <section class="block"><h2>Methodology</h2><div class="parts"><p>The tracks are flights inside the Incheon flight information region from 1 May to 30 June 2019. Ten domestic sectors and the terminal areas beneath them make 20 nodes. The model sees 12 past steps, five minutes apart, for all 20 airspaces, and predicts 8 future steps for the 10 sectors. The split is 6:2:2.</p>
 <p>Each sector becomes a node whose features are its recent counts, and adjacent sectors are edges. A graph transformer learns which neighbors matter. An LSTM encoder then reads the updated counts through time and emits a context vector. An MLP turns that vector into the future counts.</p>
