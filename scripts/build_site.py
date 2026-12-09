@@ -1033,8 +1033,8 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "Airline dispatch monitoring runs continuously. Position, air-traffic communication, and operating rules live in different systems. A dispatcher still has to open those feeds one by one and keep the flight on the screen.",
-                            "SKAI is aimed at that monitoring task: one natural-language question should pull the evidence that belongs to the flight and keep the answer beside the traffic picture.",
+                            "Flight dispatch monitoring depends on evidence that is split across systems: ADS-B surveillance, ATC voice communications, and flight operations documents. Because those systems are queried separately, a dispatcher must reconstruct the state of a flight by hand while the traffic picture continues to change.",
+                            "SKAI treats that reconstruction as a retrieval-and-routing problem. A dispatcher can give a short natural-language query to the AI agent and receive an integrated lookup and interpretation of the selected flight.",
                         ],
                     }
                 ],
@@ -1082,7 +1082,7 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "The specialists stay separate on purpose. Flight data, transcribed ATC voice, and aviation documents each cover one kind of evidence, so a weak retrieval or a missing radio exchange does not block the rest of the reply.",
+                            "The specialists stay separate on purpose. Flight data, transcribed ATC voice, and aviation documents each cover one kind of evidence.",
                         ],
                     },
                 ],
@@ -1094,7 +1094,7 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "The same graph ships as a frontend and a backend: a traffic visualization for the selected flight, and a chatbot that answers against that evidence.",
+                            "The same orchestration is delivered as a frontend and a backend. The frontend shows the selected flight on a traffic display, with the live track, predicted trajectory, and transcribed ATC instructions. The backend chatbot answers against that same evidence, so a query about the flight is grounded in what is currently shown.",
                         ],
                     },
                     {
@@ -1115,7 +1115,7 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "The stack ran on a free Render deployment and was demonstrated at the 2nd Aviation Day, 2025.",
+                            "The stack ran on a free Render deployment and was demonstrated at the 2nd Aviation Day, 2025, hosted by Korea Aerospace University and attended by research institutes and airline stakeholders.",
                         ],
                     },
                     {
