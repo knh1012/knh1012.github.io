@@ -1201,8 +1201,9 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "The reported connection test uses gpt-4o-mini against the finished static ontology. Procedure questions can be asked once the encoding is in place, but the ontology itself is still a schema, not a live operational graph.",
-                            "This project therefore stops at connecting that static ontology to a language model. Later work is to populate a knowledge graph from live operational data under the same ontology, so a language model can read the current situation as context rather than only the encoded procedures.",
+                            "On “What information must the operations control officer collect when a fire occurs?”, the same model without the ontology listed a generic set: location, cause and extent, crew and passenger counts, immediate response, weather, and the safety of the aircraft and surroundings.",
+                            "With the ontology, the search returned competency question 1.2 and its SPARQL. The query returned five information types from the TBox—fire location, occurrence location, suppression status, fire cause, and smoke or flame condition—so the answer followed the procedure checklist instead of a generic briefing. A second question asked which document guides the accident report after a ground fire; without the ontology the model named a generic guideline, and with it the emergency procedure manual that the competency question retrieves.",
+                            "The test shows the gain and the remaining gap. The query is tied to the procedure, but the final sentence can still omit bindings that the SPARQL already returned. The ontology supplies the checklist. It does not by itself force the model to copy every row.",
                         ],
                     },
                     {
@@ -1213,6 +1214,13 @@ RESEARCH = [
                                 "alt": "Query flow from a flight question through entity extraction, aircraft data, SPARQL over the ontology, and a planning agent that writes unit-level actions",
                                 "caption": "Connection test: a flight question is parsed, aircraft facts are retrieved, SPARQL is run over the ontology, and a planning agent turns those bindings into a structured action plan.",
                             }
+                        ],
+                    },
+                    {
+                        "type": "prose",
+                        "body": [
+                            "The reported connection test uses gpt-4o-mini against the finished static ontology. Procedure questions can be asked once the encoding is in place, but the ontology itself is still a schema, not a live operational graph.",
+                            "This project therefore stops at connecting that static ontology to a language model. Later work is to populate a knowledge graph from live operational data under the same ontology, so a language model can read the current situation as context rather than only the encoded procedures.",
                         ],
                     },
                 ],
@@ -1518,7 +1526,7 @@ def home() -> str:
     thesis = publication(
         "Tool Augmented LLM Agent Based TMA Air Traffic Situation Awareness",
         "/research/sa4at/",
-        "Nahyun Kim.",
+        "Nahyun Kim and Keumjin Lee.",
         "M.S. thesis, Korea Aerospace University, 2026",
         "/research/sa4at/",
         "/figures/sa4at-live.jpg",
@@ -1529,7 +1537,7 @@ def home() -> str:
             publication(
                 "Pre-trained Large Language Model (PLM)-based Notam Q Code Automatic Prediction",
                 "/research/notam/",
-                "Nahyun Kim, Seungjin Lee, and Keumjin Lee. Presenting author: Nahyun Kim.",
+                "Nahyun Kim, Seungjin Lee, and Keumjin Lee.",
                 "KSAS Spring Conference, 3 April 2025, pp. 379–380",
                 dbpia("NODE12340733"),
                 "/figures/notam-message.png",
@@ -1538,7 +1546,7 @@ def home() -> str:
             publication(
                 "Multi-Modal Short to Mid Term Aircraft Trajectory Prediction",
                 "/research/trajectory/",
-                "Seungjin Lee, Nahyun Kim, and Keumjin Lee. Presenting author: Seungjin Lee.",
+                "Seungjin Lee, Nahyun Kim, and Keumjin Lee.",
                 "KSAS Spring Conference, 3 April 2025, pp. 373–374",
                 dbpia("NODE12340730"),
                 "/figures/trajectory-model.png",
@@ -1583,16 +1591,16 @@ def home() -> str:
                 "Dec 2025 – Apr 2026",
                 "SKAI: Agentic Monitoring System for Flight Dispatch",
                 "/research/skai/",
-                "Startup · Aeronity, CTO",
-                "Frontend and backend for a multi-agent dispatcher monitor, deployed on a free Render server. Track, voice, procedures, and schedule repair. Shown at the 2nd Aviation Day in 2025.",
+                "AI Engineer · Aeronity startup project",
+                "Developed a multi-agent monitoring system for flight dispatch, covering aircraft tracks, ATC voice, procedures, and schedule repair. Built the frontend and backend and demonstrated the service at the 2nd Aviation Day, 2025.",
                 ["Startup", "Multi-agent", "Render"],
             ),
             project(
                 "Jan 2026 – May 2026",
                 "Ontology for Irregular Operations Manual in Airline",
                 "/research/ontology/",
-                "Aeronity",
-                "OCC scenario text was modeled as an OWL ontology with a language-model construction pipeline and checked with competency questions.",
+                "AI Engineer · Aeronity startup project",
+                "Modeled irregular operations scenarios as an OWL ontology with a language-model construction pipeline. Validated the encoding with competency questions and SPARQL.",
                 ["Ontology", "SPARQL"],
             ),
             project(
@@ -1600,7 +1608,7 @@ def home() -> str:
                 "RAG for Aviation Documents",
                 "/research/self-rag/",
                 f'Internship · <a href="{SKT}">SK Telecom</a>, UAM Tech',
-                "Document parsing during the internship, then a CRAG loop that scores retrieval with RAGAS and revises the search at or below 0.65.",
+                "Developed aviation-document parsing pipelines and a corrective RAG loop that scores retrieval with RAGAS and revises search below a 0.65 threshold.",
                 ["Internship", "CRAG", "AIP"],
             ),
         ]
@@ -1638,7 +1646,7 @@ def home() -> str:
           "24 Jun 2026",
           "Grand Prize, Land Transport AI Solution Challenge",
           "Team lead, with Hangyeol Seon and Taejung Kwon",
-          f'An agent that reads Incheon delay records, weather, and NOTAMs against travel-insurance clauses, and says whether a claim is plausible and on what basis. Awarded the grand prize. Covered in the <a href="{LAB_NEWS}">laboratory news</a>.',
+          f'Developed an agent that assesses travel-insurance claim plausibility from Incheon delay records, weather, and NOTAMs. Covered in the <a href="{LAB_NEWS}">laboratory news</a>.',
           "/figures/award-aeroeye.jpg",
           "Grand prize ceremony for the Land Transport AI Solution Challenge",
           "/research/aeroeye/",
@@ -1646,8 +1654,8 @@ def home() -> str:
       {award(
           "14 Aug 2026",
           "Excellence Award, Korail X Incheon Airport Hackathon 2026",
-          "Backend · flight, rail, and bus on an arrival day",
-          "Touchdown plans the day from an Incheon arrival through rail and bus. The language model reads the request. A constraint solver writes the timetable. Excellence award.",
+          "Backend, with Seowon Lee, Taejung Kwon, and Seoingwoo Baik",
+          "Developed the backend for a multimodal itinerary planner from Incheon arrival through rail and bus, combining language-model request parsing with a constraint solver.",
           "/figures/award-naeilro.jpg",
           "Excellence award ceremony at the Korail and Incheon Airport hackathon",
           "/research/touchdown/",
