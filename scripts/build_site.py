@@ -376,7 +376,23 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "I built the method around the GPT-5.4 API: a prompting procedure for terminal-area situation awareness, and lookup tools that fetch the air-traffic evidence the model needs. The work is the prompt design and the tool interface that wires those sources into the agent loop.",
+                            "This study builds an AI agent on an open large language model (GPT-5.4) as the base model, and specializes it for terminal-area situation awareness through prompt design and domain-specific tool integration. Relative to a baseline that pairs a generic prompt with Flightradar24 access alone, the proposed agent defines roles, goals, and constraints from a situation-awareness framework, structures the output format, and connects additional tools that retrieve air-traffic evidence.",
+                        ],
+                    },
+                    {
+                        "type": "figures",
+                        "items": [
+                            {
+                                "src": "/figures/sa4at-baseline-agent.png",
+                                "class": "figure-compact",
+                                "alt": "Baseline with prompt and FR24 tool integration versus SA4AT Agent with prompt design and domain-specific tool integration",
+                                "caption": "From a baseline of prompt plus Flightradar24 integration to the SA4AT Agent with structured prompt design and domain-specific tools.",
+                            }
+                        ],
+                    },
+                    {
+                        "type": "prose",
+                        "body": [
                             "The proposed SA4AT Agent (Situation Awareness for Air Traffic Agent) reads flight feeds, focuses on descent or cruise segments where an abnormal event is plausible, and uses procedure geometry so the airspace boundary is not guessed. From that evidence it detects and classifies aircraft events, turns tracks into maneuver text, and writes a terminal-area brief that summarizes how the traffic is operating.",
                             "I designed the dataset and the scoring procedure to compare the SA4AT agent with a baseline that connects the same language model only to the Flightradar24 API, on the two situation-awareness tasks defined in this study: single-aircraft event detection and an overall airspace-flow briefing. The set has 45 time points from March to May 2026 in the terminal areas of Jeju, Gwangju, Cheongju, and Gimhae, covering both abnormal and normal situations. Accuracy is scored with M1–M3, and robustness is probed with three prompt variants, V0–V2.",
                         ],
