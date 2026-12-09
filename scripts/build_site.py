@@ -383,10 +383,10 @@ RESEARCH = [
                         "type": "figures",
                         "items": [
                             {
-                                "src": "/figures/sa4at-baseline-agent.png",
+                                "src": "/figures/sa4at-baseline-agent.png?v=2",
                                 "class": "figure-compact",
-                                "alt": "Baseline with prompt and FR24 tool integration versus SA4AT Agent with prompt design and domain-specific tool integration",
-                                "caption": "From a baseline of prompt plus Flightradar24 integration to the SA4AT Agent with structured prompt design and domain-specific tools.",
+                                "alt": "Baseline with basic prompt and FR24 tools versus SA4AT Agent with SA-framework prompt design and domain-specific tools",
+                                "caption": "Baseline means a basic prompt plus Flightradar24 flight-tracking access alone. The SA4AT Agent means the same class of language model with situation-awareness prompt design—roles, goals, constraints, and a structured output—and additional domain tools for air-traffic evidence.",
                             }
                         ],
                     },
