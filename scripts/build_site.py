@@ -339,7 +339,6 @@ RESEARCH = [
                         "items": [
                             {"title": "Maneuver extraction", "body": "Normalize the track, compute changes in altitude, speed, and heading, and merge consecutive climbs, descents, accelerations, and turns."},
                             {"title": "A fixed order of reasoning", "body": "The prompt requires detection, then event classification, then a terminal-area synthesis, with the decision criteria written down."},
-                            {"title": "Boundary before tracks", "body": "A tool returns the terminal-area boundary and procedure geometry. Tracks are requested only inside that boundary."},
                         ],
                     },
                 ],
