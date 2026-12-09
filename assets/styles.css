@@ -597,7 +597,7 @@ th { color: var(--muted); font-weight: 600; }
 td.best {
   font-weight: 700;
   color: var(--ink);
-  background: color-mix(in srgb, var(--accent) 16%, var(--card));
+  background: var(--chip);
 }
 
 .table-wrap.wrap {
