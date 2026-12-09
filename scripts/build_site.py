@@ -403,7 +403,7 @@ RESEARCH = [
                         "type": "figures",
                         "items": [
                             {
-                                "src": "/figures/sa4at-monitor.png",
+                                "src": "/figures/sa4at-monitor.png?v=2",
                                 "alt": "SA4AT monitoring view beside an agent reply with an aircraft event and a terminal-area briefing",
                                 "caption": "The monitoring view, and one request that returns structured aircraft events and a terminal-area briefing.",
                             }
