@@ -316,9 +316,9 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "The language model is not fine-tuned. The method is a fixed procedure plus tools. A plain connection to a live flight feed can answer where an aircraft is. It does not follow a situation-awareness procedure, the raw track overflows the context window, and a guessed airspace boundary pulls in the wrong flights.",
-                            "The prompt checks the question before it reasons, then detects, classifies the event, and writes the terminal-area brief. The tools restrict the search to the descent or cruise segment where an abnormal event is plausible, turn one track into maneuver text, summarize the aircraft in one airspace, and return procedure geometry so the boundary is not guessed.",
-                            "Evaluation uses 45 time points from March to May 2026 in the terminal areas of Jeju, Gwangju, Cheongju, and Gimhae, covering both abnormal and normal situations. Accuracy is scored with M1–M3, and robustness is probed with three prompt variants, V0–V2.",
+                            "I built the method around the GPT-5.4 API: a prompting procedure for terminal-area situation awareness, and lookup tools that fetch the air-traffic evidence the model needs. The work is the prompt design and the tool interface that wires those sources into the agent loop.",
+                            "The proposed SA4AT Agent (Situation Awareness for Air Traffic Agent) reads flight feeds, focuses on descent or cruise segments where an abnormal event is plausible, and uses procedure geometry so the airspace boundary is not guessed. From that evidence it detects and classifies aircraft events, turns tracks into maneuver text, and writes a terminal-area brief that summarizes how the traffic is operating.",
+                            "I designed the dataset and the scoring procedure to compare the SA4AT agent with a baseline that connects the same language model only to the Flightradar24 API, on the two situation-awareness tasks defined in this study: single-aircraft event detection and an overall airspace-flow briefing. The set has 45 time points from March to May 2026 in the terminal areas of Jeju, Gwangju, Cheongju, and Gimhae, covering both abnormal and normal situations. Accuracy is scored with M1–M3, and robustness is probed with three prompt variants, V0–V2.",
                         ],
                     },
                     {
