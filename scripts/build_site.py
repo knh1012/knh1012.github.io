@@ -236,11 +236,14 @@ def render_piece(section: dict, *, top: bool) -> str:
         wrap = "table-wrap wrap" if section.get("wrap") else "table-wrap"
         caption = section.get("caption")
         caption_html = f'<p class="caption">{inline(caption)}</p>' if caption else ""
-        return (
-            f'{heading}<div class="{wrap}"><table><thead><tr>{heads}</tr></thead>'
+        table_html = (
+            f'<div class="{wrap}"><table><thead><tr>{heads}</tr></thead>'
             f"<tbody>{''.join(rows)}</tbody></table></div>"
             f"{caption_html}"
         )
+        if label := section.get("disclosure"):
+            table_html = f"<details><summary>{escape(label)}</summary>{table_html}</details>"
+        return f"{heading}{table_html}"
     if kind == "pair":
         cards = []
         for item in section["items"]:
@@ -254,8 +257,12 @@ def render_piece(section: dict, *, top: bool) -> str:
         figures = []
         for figure in section["items"]:
             klass = f' class="{escape(figure["class"])}"' if figure.get("class") else ""
+            src = escape(figure["src"])
+            image = f'<img src="{src}" alt="{escape(figure["alt"])}">'
+            if figure.get("enlarge"):
+                image = f'<a href="{src}" title="Open full-size figure">{image}</a>'
             figures.append(
-                f'<figure{klass}><img src="{escape(figure["src"])}" alt="{escape(figure["alt"])}">'
+                f'<figure{klass}>{image}'
                 f'<figcaption>{inline(figure["caption"])}</figcaption></figure>'
             )
         return f"{heading}{''.join(figures)}"
@@ -924,12 +931,22 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "At a target level of safety of 10⁻⁹, the model estimates a minimum separation of 0.523 minutes with a 0.1-minute navigation tolerance and 6.604 minutes with a 1.0-minute tolerance. These values assume a gamma buffer with shape 2 and scale 1.",
+                            "Looser navigation tolerances require wider planned spacing at every safety target tested. At the strictest target, the estimated minimum rises from 0.523 to 6.604 minutes as the tolerance increases from 0.1 to 1.0 minute.",
                         ],
                     },
                     {
+                        "type": "figures",
+                        "items": [{
+                            "src": "/figures/uam-separation-minima.svg",
+                            "class": "figure-compact",
+                            "enlarge": True,
+                            "alt": "Separation estimates rise across five navigation tolerances. At a 1.0-minute tolerance the three safety targets require 5.067, 5.835 and 6.604 minutes, respectively. All values are available in the table below.",
+                            "caption": "Reich model estimates for a gamma entry buffer with shape 2 and scale 1. Each line connects the five tolerances evaluated at one target level of safety.",
+                        }],
+                    },
+                    {
                         "type": "table",
-                        "title": "Minimum longitudinal separation (min)",
+                        "disclosure": "View all 15 separation estimates (minutes)",
                         "caption": "Rows show navigation time-error tolerances in minutes; columns show target levels of safety. The initial buffer follows a gamma distribution with shape 2 and scale 1.",
                         "columns": ["Tolerance", "10⁻⁷", "10⁻⁸", "10⁻⁹"],
                         "rows": [
@@ -940,16 +957,6 @@ RESEARCH = [
                             ["1.0", "5.067", "5.835", "6.604"],
                         ],
                         "highlight": -1,
-                    },
-                    {
-                        "type": "figures",
-                        "items": [
-                            {
-                                "src": "/figures/uam-reich-crm.png",
-                                "alt": "Modeled collision risk decreases as navigation tightens and the initial spacing buffer grows.",
-                                "caption": "The Reich model estimates lower longitudinal collision risk with tighter navigation and a larger initial spacing buffer.",
-                            }
-                        ],
                     },
                     {
                         "type": "prose",
@@ -1284,9 +1291,23 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "A single ReAct agent retrieves operational evidence and insurance clauses through separate tools. The operational tools read Incheon departures from 2019–2023 and can retrieve archived weather reports and forecasts (METAR and TAF) and NOTAMs active at the time. The policy tool reads article text from PDFs parsed and cached in SQLite. The agent can quote only the clauses the tool returns.",
-                            "For a recommendation, the agent combines historical delay-cause counts for the requested route and month with the relevant articles from six insurers: AXA, DB, KB, Lina Life, Samsung Fire, and Hyundai Marine. It ranks options and identifies the delay thresholds and exclusions to check.",
-                            "For claim screening, the agent retrieves the departure record and compares the recorded delay with the policy’s minimum duration and exclusions. Weather and NOTAMs help explain the recorded cause. The agent then reports whether the claim appears payable, appears not payable, or needs more information; the insurer makes the final determination.",
+                            "One ReAct agent retrieves flight evidence and policy clauses through separate tools. For a recommendation, it asks which delays were common on that route in that month. For a claim, it checks what happened on the specific departure.",
+                        ],
+                    },
+                    {
+                        "type": "figures",
+                        "items": [{
+                            "src": "/figures/aeroeye-evidence-flow.svg",
+                            "class": "figure-compact",
+                            "enlarge": True,
+                            "alt": "Historical Incheon departure records, weather and NOTAMs join policy clauses from six insurers. The agent uses route-level evidence to rank policies and a specific flight record to screen a claim.",
+                            "caption": "AeroEye reports whether a claim appears payable, appears not payable, or needs more information. The insurer makes the final decision.",
+                        }],
+                    },
+                    {
+                        "type": "prose",
+                        "body": [
+                            "Archived METAR and TAF weather reports and forecasts, together with notices active at the time, help explain the recorded delay cause. The policy tool returns articles from PDFs cached in SQLite for AXA, DB, KB, Lina Life, Samsung Fire, and Hyundai Marine. The agent can quote only the clauses it retrieves.",
                         ],
                     },
                 ],
@@ -1376,12 +1397,22 @@ RESEARCH = [
                     {
                         "type": "prose",
                         "body": [
-                            "The finals demonstration showed a same-day itinerary from flight VJ862 at Incheon to Paradise Hotel Busan, with a stop at Seongsimdang in Daejeon. The proposed hotel arrival was 17:30, before the traveler’s 18:00 deadline.",
+                            "The finals demonstration produced a route that fit the requested bakery stop in Daejeon and still reached the hotel in Busan 30 minutes before the deadline.",
                         ],
                     },
                     {
+                        "type": "figures",
+                        "items": [{
+                            "src": "/figures/touchdown-finals-route.svg",
+                            "class": "figure-compact",
+                            "enlarge": True,
+                            "alt": "Proposed itinerary: VJ862 arrives at Incheon at 09:40. AREX and KTX connect via Seoul to a bakery stop in Daejeon, then KTX and a taxi reach Paradise Hotel Busan at 17:30, before the 18:00 deadline. Selected leg times are listed below.",
+                            "caption": "English reconstruction of the itinerary shown in the finals. Times are scheduled, not observed; station spacing is schematic.",
+                        }],
+                    },
+                    {
                         "type": "table",
-                        "title": "Selected legs from the finals itinerary",
+                        "disclosure": "View departure and arrival times by leg",
                         "wrap": True,
                         "columns": ["Time (KST)", "Itinerary leg"],
                         "rows": [

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="456" viewBox="0 0 540 410" role="img" aria-labelledby="title desc">
+  <title id="title">Minimum planned separation by navigation tolerance</title>
+  <desc id="desc">Reich model estimates in minutes for three safety targets, assuming a gamma buffer of shape 2 and scale 1. At the strictest target, ten to the minus nine, the estimate rises from 0.523 to 6.604 minutes as tolerance increases from 0.1 to 1.0 minute. Exact values are in the accompanying table.</desc>
+  <rect width="540" height="410" rx="8" fill="#fafaf8"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172f40">
+    <text x="22" y="34" font-size="24" font-weight="700">Minimum planned separation</text>
+    <g font-size="17">
+      <text x="22" y="65">Safety target</text>
+      <path d="M137 59h28" stroke="#996014" stroke-width="3" stroke-dasharray="2 4"/>
+      <text x="172" y="65">10<tspan dy="-6" font-size="13">-7</tspan></text>
+      <path d="M234 59h28" stroke="#49677c" stroke-width="3" stroke-dasharray="8 4"/>
+      <text x="269" y="65">10<tspan dy="-6" font-size="13">-8</tspan></text>
+      <path d="M330 59h28" stroke="#006a63" stroke-width="3.5"/>
+      <text x="365" y="65">10<tspan dy="-6" font-size="13">-9</tspan></text>
+      <text x="22" y="99">Time gap (min)</text>
+    </g>
+    <g fill="none" stroke="#d4dfe2">
+      <path d="M54 130h360M54 204h360M54 278h360"/>
+      <path d="M54 104v248h360" stroke="#77909e"/>
+    </g>
+    <g font-size="17" text-anchor="end">
+      <text x="42" y="136">6</text><text x="42" y="210">4</text>
+      <text x="42" y="284">2</text><text x="42" y="358">0</text>
+    </g>
+    <g fill="none" stroke-width="3" stroke-linejoin="round">
+      <polyline stroke="#996014" stroke-dasharray="2 4" points="54,338.31 134,303.27 214,265.16 294,225.61 414,164.52"/>
+      <polyline stroke="#49677c" stroke-dasharray="8 4" points="54,335.46 134,294.72 214,250.95 294,205.70 414,136.10"/>
+      <polyline stroke="#006a63" stroke-width="3.5" points="54,332.65 134,286.21 214,236.75 294,185.76 414,107.65"/>
+    </g>
+    <g fill="#006a63">
+      <circle cx="54" cy="332.65" r="4"/><circle cx="134" cy="286.21" r="4"/>
+      <circle cx="214" cy="236.75" r="4"/><circle cx="294" cy="185.76" r="4"/><circle cx="414" cy="107.65" r="4"/>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="425" y="113" fill="#006a63">6.604</text>
+      <text x="425" y="142" fill="#49677c">5.835</text>
+      <text x="425" y="171" fill="#875411">5.067</text>
+    </g>
+    <g text-anchor="middle" font-size="17">
+      <text x="54" y="374">0.1</text><text x="134" y="374">0.3</text>
+      <text x="214" y="374">0.5</text><text x="294" y="374">0.7</text><text x="414" y="374">1.0</text>
+      <text x="235" y="398">Navigation time-error tolerance (min)</text>
+    </g>
+  </g>
+</svg>

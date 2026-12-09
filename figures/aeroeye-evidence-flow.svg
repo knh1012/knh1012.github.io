@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="542" viewBox="0 0 540 488" role="img" aria-labelledby="title desc">
+  <title id="title">How AeroEye uses flight evidence and policy clauses</title>
+  <desc id="desc">One agent retrieves historical operating records and relevant insurance clauses. Before departure it matches route and month delay patterns to coverage and exclusions. After a delay it checks the observed duration and cause against the policy and flags missing evidence. The insurer decides the claim.</desc>
+  <rect width="540" height="488" rx="8" fill="#fafaf8"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172f40">
+    <text x="20" y="34" font-weight="700" font-size="24">From evidence to a policy decision</text>
+
+    <g fill="#fff" stroke="#c3d1d6">
+      <rect x="20" y="57" width="241" height="121" rx="8"/>
+      <rect x="279" y="57" width="241" height="121" rx="8"/>
+    </g>
+    <g font-size="21" font-weight="700">
+      <text x="34" y="87">Flight evidence</text>
+      <text x="293" y="87">Policy clauses</text>
+    </g>
+    <g font-size="17">
+      <text x="34" y="113">Incheon departure records</text>
+      <text x="34" y="136">(2019&#x2013;2023), weather</text>
+      <text x="34" y="159">reports and NOTAMs</text>
+      <text x="293" y="113">Articles from six insurers:</text>
+      <text x="293" y="136">covered causes, minimum</text>
+      <text x="293" y="159">delay and exclusions</text>
+    </g>
+
+    <path d="M140 179v13h260v-13M270 192v11" fill="none" stroke="#58727c" stroke-width="2.5"/>
+    <path d="m264 201 6 9 6-9z" fill="#58727c"/>
+    <rect x="94" y="211" width="352" height="73" rx="8" fill="#184c50"/>
+    <g text-anchor="middle" fill="#fff">
+      <text x="270" y="240" font-size="21" font-weight="700">AeroEye agent</text>
+      <text x="270" y="265" font-size="17">Match flight evidence to retrieved clauses</text>
+    </g>
+
+    <path d="M270 284v17M140 310v-9h260v9" fill="none" stroke="#58727c" stroke-width="2.5"/>
+    <path d="m134 308 6 9 6-9z m260 0 6 9 6-9z" fill="#58727c"/>
+    <rect x="20" y="318" width="241" height="148" rx="8" fill="#e6f2ef"/>
+    <rect x="279" y="318" width="241" height="148" rx="8" fill="#f3ece0"/>
+    <g font-size="15" font-weight="700" letter-spacing="1">
+      <text x="34" y="345" fill="#135952">BEFORE DEPARTURE</text>
+      <text x="293" y="345" fill="#784c16">AFTER A DELAY</text>
+    </g>
+    <g font-size="21" font-weight="700">
+      <text x="34" y="376">Rank policies</text>
+      <text x="293" y="376">Screen a claim</text>
+    </g>
+    <g font-size="17">
+      <text x="34" y="403">Compare route and month</text>
+      <text x="34" y="426">delay patterns with the</text>
+      <text x="34" y="449">coverage on offer.</text>
+      <text x="293" y="403">Check the delay against</text>
+      <text x="293" y="426">policy terms; flag any</text>
+      <text x="293" y="449">missing evidence.</text>
+    </g>
+  </g>
+</svg>

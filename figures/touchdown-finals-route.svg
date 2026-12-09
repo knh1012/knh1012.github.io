@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="708" viewBox="0 0 500 590" role="img" aria-labelledby="title desc">
+  <title id="title">Touchdown finals itinerary, from Incheon to Busan via Daejeon</title>
+  <desc id="desc">The proposed itinerary starts with flight VJ862 at 09:40, takes AREX to Seoul and KTX to Daejeon, stops at Seongsimdang bakery, and continues by KTX and taxi to Paradise Hotel Busan at 17:30. This leaves 30 minutes before the requested 18:00 deadline. Times are local, not to scale.</desc>
+  <rect width="500" height="590" rx="8" fill="#fafaf8"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172f40">
+    <text x="20" y="34" font-size="24" font-weight="700">A same-day route to Busan</text>
+    <text x="20" y="60" font-size="17">Finals itinerary &#x2022; local time (KST)</text>
+
+    <path d="M92 96v95" fill="none" stroke="#1c7167" stroke-width="5"/>
+    <path d="M92 191v98m0 0v134" fill="none" stroke="#356787" stroke-width="5"/>
+    <path d="M92 423v86" fill="none" stroke="#9b6927" stroke-width="5" stroke-dasharray="7 4"/>
+    <g fill="#fafaf8" stroke="#234958" stroke-width="3">
+      <circle cx="92" cy="96" r="7"/><circle cx="92" cy="191" r="7"/>
+      <circle cx="92" cy="289" r="7"/><circle cx="92" cy="423" r="7"/>
+      <circle cx="92" cy="509" r="7"/>
+    </g>
+    <g font-size="19" font-weight="700" text-anchor="end">
+      <text x="72" y="102">09:40</text><text x="72" y="197">11:53</text>
+      <text x="72" y="295">14:10</text><text x="72" y="429">16:44</text>
+      <text x="72" y="515">17:30</text>
+    </g>
+    <g font-size="21" font-weight="700">
+      <text x="116" y="102">Incheon Airport &#xB7; Terminal 1</text>
+      <text x="116" y="197">Seoul Station</text>
+      <text x="116" y="295">Daejeon Station</text>
+      <text x="116" y="429">Busan Station</text>
+      <text x="116" y="515">Paradise Hotel Busan</text>
+    </g>
+    <g font-size="17" fill="#405667">
+      <text x="116" y="126">VJ862 arrival; immigration and baggage</text>
+      <text x="116" y="158" fill="#175f58">11:10 &#xB7; Board AREX for Seoul</text>
+      <text x="116" y="246" fill="#2a5979">12:08 &#xB7; Board KTX 103 for Daejeon</text>
+      <text x="116" y="326">Line 1 to Seongsimdang bakery</text>
+      <text x="116" y="350">14:28&#x2013;14:55 &#xB7; Bakery stop, then return</text>
+      <text x="116" y="387" fill="#2a5979">15:14 &#xB7; Board KTX 85 for Busan</text>
+      <text x="116" y="472" fill="#78521a">16:55 &#xB7; Taxi to the hotel</text>
+    </g>
+    <rect x="20" y="537" width="460" height="36" rx="7" fill="#e1efeb"/>
+    <text x="250" y="561" text-anchor="middle" font-size="18" font-weight="700" fill="#155950">30 minutes before the 18:00 deadline</text>
+  </g>
+</svg>
