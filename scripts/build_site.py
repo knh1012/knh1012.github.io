@@ -1592,7 +1592,7 @@ def home() -> str:
                 "SKAI: Agentic Monitoring System for Flight Dispatch",
                 "/research/skai/",
                 "AI Engineer · Aeronity startup project",
-                "Developed a multi-agent monitoring system for flight dispatch, covering aircraft tracks, ATC voice, procedures, and schedule repair. Built the frontend and backend and demonstrated the service at the 2nd Aviation Day, 2025.",
+                "Developed a multi-agent monitoring system for flight dispatcher.",
                 ["Startup", "Multi-agent", "Render"],
             ),
             project(
@@ -1608,7 +1608,7 @@ def home() -> str:
                 "RAG for Aviation Documents",
                 "/research/self-rag/",
                 f'Internship · <a href="{SKT}">SK Telecom</a>, UAM Tech',
-                "Developed aviation-document parsing pipelines and a corrective RAG loop that scores retrieval with RAGAS and revises search below a 0.65 threshold.",
+                "Developed aviation-document parsing pipelines.",
                 ["Internship", "CRAG", "AIP"],
             ),
         ]
@@ -1654,7 +1654,7 @@ def home() -> str:
       {award(
           "14 Aug 2026",
           "Excellence Award, Korail X Incheon Airport Hackathon 2026",
-          "Backend, with Seowon Lee, Taejung Kwon, and Seoingwoo Baik",
+          "Backend, with Seowon Lee, Taejung Kwon, and Seongwoo Baik",
           "Developed the backend for a multimodal itinerary planner from Incheon arrival through rail and bus, combining language-model request parsing with a constraint solver.",
           "/figures/award-naeilro.jpg",
           "Excellence award ceremony at the Korail and Incheon Airport hackathon",
