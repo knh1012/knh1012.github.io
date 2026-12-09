@@ -343,11 +343,11 @@ RESEARCH = [
         "description": "A tool-augmented language-model agent for terminal-area situation awareness, with an expert-labeled evaluation of accuracy and robustness.",
         "summary": "Can a tool-using language model identify abnormal aircraft and brief the traffic picture in a terminal area, and can the evaluation show where that system still fails?",
         "role_text": "This thesis is my own work, from the problem statement through the evaluation. I formulated terminal-area situation awareness as a comprehension task, designed the prompts and the supporting tools, built the 45-scenario set, and measured both accuracy and robustness.",
-        "tags": ["Tool use", "Evaluation", "Surveillance", "Terminal airspace"],
+        "tags": ["Situation Awareness", "AI Agent", "Prompt", "Tool calling", "ADS-B Data", "Flight Monitoring"],
         "sections": [
             {
                 "type": "group",
-                "title": "Why",
+                "title": "Background",
                 "parts": [
                     {
                         "type": "prose",
@@ -371,7 +371,7 @@ RESEARCH = [
             },
             {
                 "type": "group",
-                "title": "Method",
+                "title": "Methodology",
                 "parts": [
                     {
                         "type": "prose",
@@ -513,7 +513,7 @@ RESEARCH = [
         "sections": [
             {
                 "type": "group",
-                "title": "Why",
+                "title": "Background",
                 "parts": [
                     {
                         "type": "prose",
@@ -536,7 +536,7 @@ RESEARCH = [
             },
             {
                 "type": "group",
-                "title": "Method",
+                "title": "Methodology",
                 "parts": [
                     {
                         "type": "prose",
@@ -565,6 +565,12 @@ RESEARCH = [
                                 "alt": "Comparison of a pretrained model and a fine-tuned T5 on NOTAM Q-code metrics",
                                 "caption": "Fine-tuned T5: accuracy 0.98, ROUGE 0.99, F1 0.99. Before fine-tuning: accuracy 0.0, ROUGE 0.15, F1 0.03.",
                             }
+                        ],
+                    },
+                    {
+                        "type": "prose",
+                        "body": [
+                            "To explain the remaining 0.02 error at 0.98 accuracy, I inspected the misclassified NOTAM cases. The same remark text often carried different ground-truth Q-codes in the labeled set. That label noise confuses the model and accounts for the roughly 2% accuracy drop.",
                         ],
                     },
                 ],
@@ -601,7 +607,7 @@ RESEARCH = [
         "sections": [
             {
                 "type": "group",
-                "title": "Why",
+                "title": "Background",
                 "parts": [
                     {
                         "type": "prose",
@@ -614,7 +620,7 @@ RESEARCH = [
             },
             {
                 "type": "group",
-                "title": "Method",
+                "title": "Methodology",
                 "parts": [
                     {
                         "type": "prose",
@@ -683,7 +689,7 @@ RESEARCH = [
         "sections": [
             {
                 "type": "group",
-                "title": "Why",
+                "title": "Background",
                 "parts": [
                     {
                         "type": "prose",
@@ -695,7 +701,7 @@ RESEARCH = [
             },
             {
                 "type": "group",
-                "title": "Method",
+                "title": "Methodology",
                 "parts": [
                     {
                         "type": "prose",
@@ -761,7 +767,7 @@ RESEARCH = [
         "sections": [
             {
                 "type": "group",
-                "title": "Why",
+                "title": "Background",
                 "parts": [
                     {
                         "type": "prose",
@@ -773,7 +779,7 @@ RESEARCH = [
             },
             {
                 "type": "group",
-                "title": "Method",
+                "title": "Methodology",
                 "parts": [
                     {
                         "type": "prose",
@@ -842,7 +848,7 @@ RESEARCH = [
         "sections": [
             {
                 "type": "group",
-                "title": "Why",
+                "title": "Background",
                 "parts": [
                     {
                         "type": "prose",
@@ -855,7 +861,7 @@ RESEARCH = [
             },
             {
                 "type": "group",
-                "title": "Method",
+                "title": "Methodology",
                 "parts": [
                     {
                         "type": "prose",
@@ -917,7 +923,7 @@ RESEARCH = [
         "sections": [
             {
                 "type": "group",
-                "title": "Why",
+                "title": "Background",
                 "parts": [
                     {
                         "type": "prose",
@@ -930,7 +936,7 @@ RESEARCH = [
             },
             {
                 "type": "group",
-                "title": "Method",
+                "title": "Methodology",
                 "parts": [
                     {
                         "type": "figures",
@@ -974,7 +980,7 @@ RESEARCH = [
         "sections": [
             {
                 "type": "group",
-                "title": "Why",
+                "title": "Background",
                 "parts": [
                     {
                         "type": "prose",
@@ -987,7 +993,7 @@ RESEARCH = [
             },
             {
                 "type": "group",
-                "title": "Method",
+                "title": "Methodology",
                 "parts": [
                     {
                         "type": "figures",
@@ -1097,7 +1103,7 @@ RESEARCH = [
         "sections": [
             {
                 "type": "group",
-                "title": "Why",
+                "title": "Background",
                 "parts": [
                     {
                         "type": "prose",
@@ -1110,7 +1116,7 @@ RESEARCH = [
             },
             {
                 "type": "group",
-                "title": "Method",
+                "title": "Methodology",
                 "parts": [
                     {
                         "type": "prose",
@@ -1202,7 +1208,7 @@ RESEARCH = [
         "sections": [
             {
                 "type": "group",
-                "title": "Why",
+                "title": "Background",
                 "parts": [
                     {
                         "type": "prose",
@@ -1231,7 +1237,7 @@ RESEARCH = [
             },
             {
                 "type": "group",
-                "title": "Method",
+                "title": "Methodology",
                 "parts": [
                     {
                         "type": "steps",
@@ -1320,7 +1326,7 @@ RESEARCH = [
         "sections": [
             {
                 "type": "group",
-                "title": "Why",
+                "title": "Background",
                 "parts": [
                     {
                         "type": "prose",
@@ -1333,7 +1339,7 @@ RESEARCH = [
             },
             {
                 "type": "group",
-                "title": "Method",
+                "title": "Methodology",
                 "parts": [
                     {
                         "type": "steps",
